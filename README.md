@@ -26,6 +26,8 @@ Karim Osman
 | **Search and filters** | On Browse, My Recipes and Starred: search by name or ingredient, filter by cuisine, diet, cost and total time, and sort. |
 | **Dashboard** | Your recipes, starred recipes and meal plans, and a chart of your cookbook by cuisine. |
 
+**Hands-free mode:** on any recipe page, **Hands-free mode** shows one large step at a time and reads it aloud. Say "next", "back", "repeat" or "stop", or use the buttons. Voice commands use your browser's speech recognition (Chrome, Edge and Safari; not Firefox), and the microphone is off while a step is being read. We never save your voice, but some browsers (such as Chrome) send it to their own servers to understand it. Steps are read with a voice from OpenAI, made by our server and saved, so each step is only generated once. If that voice can't load, the browser's own voice reads the step. If the microphone is denied, the buttons still work.
+
 **Fridge photos:** photos are shrunk in your browser, sent through our server to Google's Gemini API, and never saved by the app. Google may use them to improve its products, so keep people and personal information out of the picture. Check the list before searching: Gemini can miss or misread items. If scanning is unavailable or the daily free limit is reached, you can still type your list.
 
 Spices, oils, butter, salt and a few other staples are assumed to be in every kitchen, so they're never on the "to buy" lists.
@@ -64,8 +66,12 @@ Spices, oils, butter, salt and a few other staples are assumed to be in every ki
    NEXT_PUBLIC_SUPABASE_ANON_KEY=<your publishable key>
    GEMINI_API_KEY=<your Gemini key, from Google AI Studio>
    GEMINI_MODEL=gemini-3.5-flash-lite
+   OPENAI_API_KEY=<your OpenAI key, for hands-free mode's voice>
+   OPENAI_TTS_MODEL=tts-1
+   OPENAI_TTS_VOICE=alloy
+   SUPABASE_SECRET_KEY=<your Supabase secret key, so the server can save step audio>
    ```
-   The Gemini lines are only needed for fridge photo scanning. Keep `GEMINI_API_KEY` server-only: never commit it and never give it a `NEXT_PUBLIC_` prefix. On Vercel, add both under Settings → Environment Variables.
+   The Gemini lines are only needed for fridge photo scanning. Keep `GEMINI_API_KEY` server-only: never commit it and never give it a `NEXT_PUBLIC_` prefix. The OpenAI lines are only needed for hands-free mode's voice (without them, the browser's own voice is used), and `SUPABASE_SECRET_KEY` only to save the step audio. The same rule applies to both: server-only, never committed, never `NEXT_PUBLIC_`. On Vercel, add them all under Settings → Environment Variables.
 4. In the Supabase SQL Editor, run each file in [`supabase/migrations/`](supabase/migrations/) in order.
    `003_recipe_library.sql` loads the 30 shared recipes. It's generated from [`supabase/seed/library.json`](supabase/seed/library.json): after changing the JSON, run `node scripts/build-library-sql.mjs` and run the new SQL again (it skips rows that already exist).
 5. Start the app:
@@ -82,6 +88,9 @@ The tests in [`tests/`](tests/) (described in [PLAN.md](PLAN.md) §4 and the tea
 - **Test 2, dashboard** ([`dashboard-starred.spec.ts`](tests/dashboard-starred.spec.ts)): after starring 3 recipes, the dashboard's "Starred recipes" shows 3.
 - **Test 3, fridge photo** ([`fridge-photo.spec.ts`](tests/fridge-photo.spec.ts)): with "onion" already listed and a photo read as onion, chicken thighs and rice, removing rice and searching uses onion and chicken thighs once each. Gemini's answer is fixed inside the test, so it never calls Google or uses the free limit.
 - **Gemini server code** ([`gemini.spec.ts`](tests/gemini.spec.ts)): feeds the Gemini code fake answers (foods found, no food, blocked photo, daily limit, outage, garbled answer, no key) and checks the list or the friendly error it returns. It needs no browser, Supabase or Gemini key.
+
+- **Test 4, hands-free mode** ([`hands-free.spec.ts`](tests/hands-free.spec.ts)): on step 1 of a recipe, the browser hears "next", "next" and "back"; step 2 is on the screen and is the last text read aloud. The microphone and OpenAI's audio are faked inside the test, and the fake microphone only hears while the app is listening, so the test also proves the app doesn't listen while it speaks.
+- **Hands-free server code** ([`tts.spec.ts`](tests/tts.spec.ts)): each step's audio is paid for once and then reused, an edited step never plays old audio, OpenAI errors become friendly reasons, and the step splitting and voice commands work. It needs no browser, Supabase or OpenAI key.
 
 ```bash
 npx playwright install chromium   # first time only

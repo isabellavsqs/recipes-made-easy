@@ -11,6 +11,7 @@ Every table has **Row Level Security** turned on, so the database itself checks 
 | My preferences | `user_goals`, `user_allergies`, `user_dislikes`, `user_appliances` |
 | Lookup lists | `goals`, `allergies`, `appliances` |
 | Recipes | `recipes`, `ingredients`, `recipe_ingredients`, `recipe_allergen_tags`, `recipe_appliances` |
+| Hands-free mode | `step_audio` |
 | Stars (junction table) | `stars` |
 | Meal plans | `meal_plans`, `meal_plan_items` |
 
@@ -140,6 +141,19 @@ The pair (user_id, recipe_id) is unique, so a user can't star the same recipe tw
 | meal_plans | id (PK), user_id (FK → users), servings_per_meal (number), days (number, 1–7), time_available_minutes (number), budget_bracket (text), created_at (date/time) |
 | meal_plan_items | id (PK), meal_plan_id (FK → meal_plans), recipe_id (FK → recipes), day_number (number, 1–7) |
 
+### step_audio (hands-free mode, migration `009`)
+The saved OpenAI audio for each step that has been read aloud, so the same text is only paid for once, whoever opens it. The MP3 files are in the private Supabase Storage bucket `step-audio`.
+
+| Column | Type | Notes |
+|---|---|---|
+| text_hash | text | PK. Fingerprint (SHA-256) of the model, voice and exact text read. An edited step or a new voice gets a new row |
+| storage_path | text | The MP3 file in the `step-audio` bucket |
+| model | text | e.g. `tts-1` |
+| voice | text | e.g. `alloy` |
+| char_count | number | Characters sent to OpenAI (what we paid for) |
+| bytes | number | Size of the MP3 |
+| created_at | date/time | |
+
 ## Who can see what (Row Level Security)
 
 | Data | Rule |
@@ -148,6 +162,7 @@ The pair (user_id, recipe_id) is unique, so a user can't star the same recipe tw
 | My own recipes | Only I can read, edit or delete them |
 | Profile, goals, allergies, dislikes, appliances, stars, meal plans | Only the user they belong to |
 | Lookup lists | Every logged-in user can read them |
+| Step audio (`step_audio` and the `step-audio` bucket) | No user can read or write it directly. Only our server, with the Supabase secret key, saves and loads it. Users hear it through `/api/step-audio`, which first checks they can read the recipe |
 | Logged-out visitors | See nothing |
 
 ## Plan vs. what was built
