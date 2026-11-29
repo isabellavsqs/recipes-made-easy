@@ -40,14 +40,26 @@ export class UsdaError extends Error {
   }
 }
 
+/** How many requests USDA says we have left this hour (null until the first answer). */
+export let usdaRequestsLeft: number | null = null;
+
 async function usdaFetch(path: string, init?: RequestInit): Promise<unknown> {
   const key = process.env.USDA_API_KEY ?? "";
-  const res = await fetch(`${API}${path}`, {
-    ...init,
-    headers: { "X-Api-Key": key, "Content-Type": "application/json", ...init?.headers },
-  });
-  if (!res.ok) throw new UsdaError(`USDA answered ${res.status}`, res.status);
-  return res.json();
+  // USDA is sometimes briefly busy (503): wait a little and try again, up to 3 times.
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`${API}${path}`, {
+      ...init,
+      headers: { "X-Api-Key": key, "Content-Type": "application/json", ...init?.headers },
+    });
+    const left = Number(res.headers.get("x-ratelimit-remaining"));
+    if (res.headers.has("x-ratelimit-remaining") && Number.isFinite(left)) usdaRequestsLeft = left;
+    if (res.ok) return res.json();
+    if (res.status >= 500 && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+      continue;
+    }
+    throw new UsdaError(`USDA answered ${res.status}`, res.status);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -212,12 +224,14 @@ export async function getFoods(fdcIds: number[]): Promise<UsdaMatch[]> {
  *    ranking often puts snacks and brands first).
  * Returns the food, or null if there is no match.
  */
-export async function findFood(ingredient: string): Promise<UsdaFood | null> {
+export async function findFood(ingredient: string, onRequest?: () => void): Promise<UsdaFood | null> {
   const override = findOverride(ingredient);
   if (override) return { fdcId: override.fdcId, description: override.usda };
 
+  onRequest?.();
   const first = pickBestMatch(ingredient, await searchFoods(ingredient));
   if (first && matchScore(ingredient, first.description) >= 100) return first;
+  onRequest?.();
   const second = pickBestMatch(ingredient, await searchFoods(`${ingredient} raw`));
   const candidates = [first, second].filter((f): f is UsdaFood => f !== null);
   return pickBestMatch(ingredient, candidates);
