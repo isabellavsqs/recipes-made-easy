@@ -8,7 +8,7 @@
 // so scripts and tests can run it without the app.
 
 import type { IngredientNutrition } from "./nutrition-math";
-import { findOverride } from "./usda-overrides.ts";
+import { findOverride, findSynonym } from "./usda-overrides.ts";
 
 const API = "https://api.nal.usda.gov/fdc/v1";
 
@@ -85,7 +85,8 @@ const sameWords = (a: string[], b: string[]) =>
 // Foods that are almost never what a recipe means by a plain ingredient.
 const UNLIKELY = /\b(fast foods?|restaurant|snacks?|babyfood|infant formula|candies)\b/i;
 // A brand name in capitals at the start, e.g. "DENNY'S, onion rings".
-const BRAND = /^[A-Z][A-Z'&.\- ]{2,}(,|\s)/;
+// "McDONALD'S" counts too.
+const BRAND = /^(Mc)?[A-Z][A-Z'&.\- ]{2,}(,|\s)/;
 // Special versions: a recipe that says "parmesan" means the regular one.
 const SPECIAL_VERSION =
   /\b(reduced|low|lowfat|fat.?free|nonfat|light|lite|imitation|substitute|roll|deli|breaded|prepackaged|clarified|glutinous)\b/i;
@@ -227,6 +228,8 @@ export async function getFoods(fdcIds: number[]): Promise<UsdaMatch[]> {
 export async function findFood(ingredient: string, onRequest?: () => void): Promise<UsdaFood | null> {
   const override = findOverride(ingredient);
   if (override) return { fdcId: override.fdcId, description: override.usda };
+  // A synonym replaces the name we search for and score against.
+  ingredient = findSynonym(ingredient) ?? ingredient;
 
   onRequest?.();
   const first = pickBestMatch(ingredient, await searchFoods(ingredient));
