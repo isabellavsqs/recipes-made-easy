@@ -209,3 +209,15 @@ The reviewer runs both the main path and the edge case on the PR before approvin
 | 5 | Servings adjuster (Isabella) | Bhavya | Open a recipe from Single Dish and click + and −: all amounts change right away, with at most 2 digits after the point, and the steps show the original servings in parentheses. On a meal plan, click + on a recipe: the shopping list updates. Reload: the choice is still there. Open that recipe from the plan: it starts at the same servings. | **No errors:** the buttons stop at 1 and 100, and going up and back down shows exactly the original amounts. In the Edit form of my own recipe, changing the servings shows the warning, and I can still save. On a meal plan, going below the servings it needs shows a warning. |
 
 **Every feature also needs:** an Issue, its own branch, a prompt log in `prompts/`, the member's test and the existing tests passing, the README updated, a check on a phone-sized screen, and a check on the live site after merging.
+
+## Plan vs. Reality
+
+Each member fills in their own row after their feature is merged. Reviews given are the reviews each member left on teammates' pull requests.
+
+| Member | API feature | Shipped / Changed / Cut | Est. hrs | Actual hrs | Reviews given | What changed and why (one line) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Isabella | TheMealDB: 300 new recipes | | 8 | | | |
+| Bhavya | USDA FoodData Central: nutrition facts | | 8 | | | |
+| Austin | Gemini API: fridge photo recognition | | 6 | | | |
+| Karim | Hands-free mode | Shipped | 6 | 4 | 3 (#55, #52, #48) | Reading aloud moved from the browser's Web Speech API to OpenAI text-to-speech, called from our server and saved in Supabase, to meet the brief's "called from the server" and "saves something" rules; voice commands stayed on Web Speech. |
+| Isabella | Servings adjuster (no API) | | 6 | | | |
