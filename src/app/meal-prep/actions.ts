@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { validatePlanRequest } from "@/lib/meal-plan-generator";
-import { createMealPlan, deleteMealPlan } from "@/lib/meal-plans";
+import { createMealPlan, deleteMealPlan, setPlanServings } from "@/lib/meal-plans";
 
 export type PlanFormValues = { servings: string; days: string; minutes: string; budget: string };
 export type PlanFormState = { error?: string; values?: PlanFormValues };
@@ -37,6 +37,25 @@ export async function createPlanAction(_prev: PlanFormState, formData: FormData)
   // The dashboard counts meal plans.
   revalidatePath("/", "layout");
   redirect(`/meal-prep/${created.id}`);
+}
+
+// The − and + buttons on the plan page (servings adjuster). Saves the
+// servings for that recipe, then re-renders the plan so the shopping list
+// matches. Returns an error message, or nothing when it worked.
+export async function setPlanServingsAction(
+  planId: number,
+  recipeId: number,
+  servings: number,
+): Promise<{ error?: string }> {
+  try {
+    const saved = await setPlanServings(planId, recipeId, servings);
+    if (!saved) return { error: "We couldn't save the servings for this recipe." };
+  } catch (error) {
+    console.error("Saving plan servings failed:", error);
+    return { error: "We couldn't save the servings. Please try again." };
+  }
+  revalidatePath(`/meal-prep/${planId}`);
+  return {};
 }
 
 export async function deletePlanAction(planId: number) {

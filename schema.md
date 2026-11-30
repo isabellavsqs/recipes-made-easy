@@ -140,7 +140,9 @@ The pair (user_id, recipe_id) is unique, so a user can't star the same recipe tw
 | Table | Columns |
 |---|---|
 | meal_plans | id (PK), user_id (FK → users), servings_per_meal (number), days (number, 1–7), time_available_minutes (number), budget_bracket (text), created_at (date/time) |
-| meal_plan_items | id (PK), meal_plan_id (FK → meal_plans), recipe_id (FK → recipes), day_number (number, 1–7) |
+| meal_plan_items | id (PK), meal_plan_id (FK → meal_plans), recipe_id (FK → recipes), day_number (number, 1–7), servings_to_make (number, 1–100) |
+
+`servings_to_make` (servings adjuster, migration `008`): the servings the user chose for this recipe in this plan with the − and + buttons, the same on every day it covers. Empty means the plan's own calculation. The shopping list is scaled to it.
 
 ### step_audio (hands-free mode, migration `009`)
 The saved OpenAI audio for each step that has been read aloud, so the same text is only paid for once, whoever opens it. The MP3 files are in the private Supabase Storage bucket `step-audio`.

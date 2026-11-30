@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import { getMealPlan } from "@/lib/meal-plans";
 import { totalTime } from "@/lib/recipe-search";
 import { COST_NOTE, costLabel } from "@/lib/recipe-validation";
+import { formatAdjusted } from "@/lib/servings";
 import { DeleteRecipeButton } from "../../recipes/[id]/delete-recipe-button";
-import { formatQuantity } from "../../recipes/recipe-card";
 import { RecipeImage } from "../../recipes/recipe-image";
 import { createPlanAction, deletePlanAction } from "../actions";
 import { PlanForm } from "../plan-form";
 import { EstimatesNote } from "../../estimates-note";
+import { PlanServings } from "./plan-servings";
 
 export const metadata: Metadata = { title: "Meal prep plan · Recipes Made Easy" };
 
@@ -21,14 +22,6 @@ function formatMinutes(minutes: number) {
 
 function dayLabel(days: number[]) {
   return days.length === 1 ? `Day ${days[0]}` : `Days ${days[0]}–${days[days.length - 1]}`;
-}
-
-function scaleText(scale: number) {
-  if (scale === 0.5) return "half the recipe";
-  if (scale === 1) return "the recipe as written";
-  if (scale === 2) return "double the recipe";
-  if (scale === 3) return "triple the recipe";
-  return `${formatQuantity(scale)} times the recipe`;
 }
 
 export default async function MealPlanPage(props: PageProps<"/meal-prep/[id]">) {
@@ -86,7 +79,6 @@ export default async function MealPlanPage(props: PageProps<"/meal-prep/[id]">) 
           <ol className="mb-10 flex flex-col gap-4">
             {plan.recipes.map((recipe) => {
               const minutes = totalTime(recipe);
-              const extra = Math.round((recipe.makes - recipe.portions) * 10) / 10;
               return (
                 <li key={recipe.id} className="overflow-hidden rounded-2xl border border-line bg-white">
                   <div className="flex flex-col sm:flex-row">
@@ -94,7 +86,7 @@ export default async function MealPlanPage(props: PageProps<"/meal-prep/[id]">) 
                     <div className="flex flex-col gap-2 p-5">
                       <p className="text-sm font-medium text-primary">{dayLabel(recipe.days)}</p>
                       <h2 className="font-serif text-xl leading-snug">
-                        <Link href={`/recipes/${recipe.id}`} className="hover:text-primary">
+                        <Link href={`/recipes/${recipe.id}?plan=${plan.id}`} className="hover:text-primary">
                           {recipe.title}
                         </Link>
                       </h2>
@@ -104,10 +96,17 @@ export default async function MealPlanPage(props: PageProps<"/meal-prep/[id]">) 
                           .join(" · ")}
                       </p>
                       <p>
-                        You need {recipe.portions} {recipe.portions === 1 ? "portion" : "portions"}: make{" "}
-                        <span className="font-medium">{scaleText(recipe.scale)}</span> (makes {formatQuantity(recipe.makes)}
-                        {extra > 0 && <>, {formatQuantity(extra)} extra</>}).
+                        You need {recipe.portions} {recipe.portions === 1 ? "portion" : "portions"}. The recipe as
+                        written serves {formatAdjusted(recipe.base_servings)}.
                       </p>
+                      <PlanServings
+                        planId={plan.id}
+                        recipeId={recipe.id}
+                        title={recipe.title}
+                        initialServings={recipe.servings}
+                        portions={recipe.portions}
+                        baseServings={recipe.base_servings}
+                      />
                       {recipe.dislikesFound.length > 0 && (
                         <p className="rounded-lg bg-accent/10 px-3 py-2 text-sm text-accent">
                           Has {recipe.dislikesFound.join(" and ")}, which you&apos;d rather not eat. Leave{" "}
@@ -134,7 +133,7 @@ export default async function MealPlanPage(props: PageProps<"/meal-prep/[id]">) 
                   <span>
                     {item.quantity !== null && (
                       <span className="font-medium">
-                        {formatQuantity(item.quantity)}
+                        {formatAdjusted(item.quantity)}
                         {item.unit ? ` ${item.unit}` : ""}{" "}
                       </span>
                     )}

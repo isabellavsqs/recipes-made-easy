@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getMealPlan } from "@/lib/meal-plans";
 import { getRecipe } from "@/lib/recipes";
 import { isStarred } from "@/lib/stars";
 import { deleteRecipeAction, setStarAction } from "../actions";
 import { totalTime } from "@/lib/recipe-search";
 import { COST_NOTE, costLabel } from "@/lib/recipe-validation";
-import { formatQuantity } from "../recipe-card";
+import { annotateInstructions } from "@/lib/servings";
 import { RecipeImage } from "../recipe-image";
 import { StarButton } from "../star-button";
+import { AdjustableIngredients } from "./adjustable-ingredients";
 import { DeleteRecipeButton } from "./delete-recipe-button";
 import { HandsFree } from "./hands-free";
 import { splitSteps } from "@/lib/hands-free-core";
@@ -22,10 +24,23 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
   if (!recipe) notFound();
   const starred = await isStarred(recipe.id);
 
+  // Opened from a meal prep plan (?plan=12): start at the servings saved in
+  // that plan, so the amounts match its shopping list.
+  const planId = Number((await props.searchParams).plan);
+  const plan = Number.isInteger(planId) && planId > 0 ? await getMealPlan(planId) : null;
+  const inPlan = plan?.recipes.find((r) => r.id === recipe.id);
+
+  // Amounts in the steps aren't adjusted: sentences with one say which
+  // servings they are for. Hands-free mode reads the same text.
+  const instructions = annotateInstructions(
+    recipe.instructions,
+    recipe.base_servings,
+    recipe.ingredients.map((i) => i.name),
+  );
+
   const minutes = totalTime(recipe);
   const facts = [
     recipe.cuisine && { label: "Cuisine", value: recipe.cuisine },
-    { label: "Servings", value: String(recipe.base_servings) },
     recipe.prep_minutes !== null && { label: "Prep", value: `${recipe.prep_minutes} min` },
     recipe.cook_minutes !== null && { label: "Cook", value: `${recipe.cook_minutes} min` },
     minutes !== null && { label: "Total", value: `${minutes} min` },
@@ -35,10 +50,10 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
       <Link
-        href={recipe.isMine ? "/recipes" : "/browse"}
+        href={inPlan ? `/meal-prep/${plan!.id}` : recipe.isMine ? "/recipes" : "/browse"}
         className="mb-6 inline-block text-sm font-medium text-muted hover:text-foreground"
       >
-        ← {recipe.isMine ? "My Recipes" : "Browse"}
+        ← {inPlan ? "Your meal prep plan" : recipe.isMine ? "My Recipes" : "Browse"}
       </Link>
 
       <article className="overflow-hidden rounded-2xl border border-line bg-white">
@@ -93,27 +108,18 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
           </dl>
 
           <div className="grid gap-8 sm:grid-cols-[1fr_1.6fr]">
-            <section>
-              <h2 className="mb-3 font-serif text-xl">Ingredients</h2>
-              <ul className="flex flex-col gap-1.5">
-                {recipe.ingredients.map((ingredient) => (
-                  <li key={ingredient.name}>
-                    {ingredient.quantity !== null && (
-                      <span className="font-medium">{formatQuantity(ingredient.quantity)} </span>
-                    )}
-                    {ingredient.unit && <span className="font-medium">{ingredient.unit} </span>}
-                    {ingredient.name}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <AdjustableIngredients
+              ingredients={recipe.ingredients}
+              baseServings={recipe.base_servings}
+              initialServings={inPlan?.servings ?? recipe.base_servings}
+            />
 
             <section>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-serif text-xl">Instructions</h2>
-                <HandsFree recipeId={recipe.id} title={recipe.title} steps={splitSteps(recipe.instructions)} />
+                <HandsFree recipeId={recipe.id} title={recipe.title} steps={splitSteps(instructions)} />
               </div>
-              <p className="whitespace-pre-line leading-relaxed">{recipe.instructions}</p>
+              <p className="whitespace-pre-line leading-relaxed">{instructions}</p>
             </section>
           </div>
 

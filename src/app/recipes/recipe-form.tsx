@@ -68,6 +68,12 @@ export function RecipeForm({
     values.ingredients.length ? values.ingredients.map(toRow) : [emptyRow()],
   );
 
+  // Editing a recipe's servings doesn't change its amounts, so the form
+  // reminds the user (servings adjuster, feature 5). It doesn't block saving.
+  const [servingsInput, setServingsInput] = useState(values.base_servings);
+  const servingsChanged =
+    initial.base_servings !== "" && servingsInput.trim() !== "" && Number(servingsInput) !== Number(initial.base_servings);
+
   // Move the cursor to the first field that needs fixing.
   useEffect(() => {
     if (state.errors) {
@@ -139,9 +145,15 @@ export function RecipeForm({
             min={1}
             inputMode="numeric"
             defaultValue={values.base_servings}
+            onChange={(event) => setServingsInput(event.target.value)}
             {...fieldProps("base_servings")}
           />
           <FieldError field="base_servings" message={errors.base_servings} />
+          {servingsChanged && (
+            <span role="status" className="font-normal text-accent">
+              You changed the servings. Check that you also adjusted the ingredient amounts.
+            </span>
+          )}
         </label>
         <label className={labelClass}>
           Prep time (minutes)

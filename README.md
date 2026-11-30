@@ -28,6 +28,8 @@ Karim Osman
 
 **Hands-free mode:** on any recipe page, **Hands-free mode** shows one large step at a time and reads it aloud. Say "next", "back", "repeat" or "stop", or use the buttons. Voice commands use your browser's speech recognition (Chrome, Edge and Safari; not Firefox), and the microphone is off while a step is being read. We never save your voice, but some browsers (such as Chrome) send it to their own servers to understand it. Steps are read with a voice from OpenAI, made by our server and saved, so each step is only generated once. If that voice can't load, the browser's own voice reads the step. If the microphone is denied, the buttons still work.
 
+**Servings adjuster:** every recipe page has − and + buttons next to the servings (from 1 to 100), and each click adjusts the ingredient amounts right away, as decimals with at most 2 digits after the point. The choice is only for that visit: the recipe never changes. Amounts in the steps are not adjusted; instead, each sentence with an ingredient amount says which servings it is for: "Add 2 cups of water (4 servings)." On a meal prep plan, each recipe has the same buttons: the choice is saved with the plan, the shopping list follows it, and opening the recipe from the plan starts at the same servings. If you choose fewer servings than the plan needs, a warning says so. If you change the servings of your own recipe in the Edit form, a warning reminds you to adjust its amounts too.
+
 **Fridge photos:** photos are shrunk in your browser, sent through our server to Google's Gemini API, and never saved by the app. Google may use them to improve its products, so keep people and personal information out of the picture. Check the list before searching: Gemini can miss or misread items. If scanning is unavailable or the daily free limit is reached, you can still type your list.
 
 Spices, oils, butter, salt and a few other staples are assumed to be in every kitchen, so they're never on the "to buy" lists.
@@ -86,6 +88,7 @@ Spices, oils, butter, salt and a few other staples are assumed to be in every ki
    node scripts/themealdb/build.mts     # adds the estimates and the review, writes the seed and the SQL
    ```
    The agent's estimates are in [`scripts/themealdb/estimates/`](scripts/themealdb/estimates/) and Isabella's review decisions in `scripts/themealdb/review.json`.
+   `008_plan_servings.sql` adds the servings chosen on a meal plan (one new column); the plan pages need it.
 5. Start the app:
    ```bash
    npm run dev
@@ -104,6 +107,7 @@ The tests in [`tests/`](tests/) (described in [PLAN.md](PLAN.md) §4 and the tea
 
 - **Test 4, hands-free mode** ([`hands-free.spec.ts`](tests/hands-free.spec.ts)): on step 1 of a recipe, the browser hears "next", "next" and "back"; step 2 is on the screen and is the last text read aloud. The microphone and OpenAI's audio are faked inside the test, and the fake microphone only hears while the app is listening, so the test also proves the app doesn't listen while it speaks.
 - **Hands-free server code** ([`tts.spec.ts`](tests/tts.spec.ts)): each step's audio is paid for once and then reused, an edited step never plays old audio, OpenAI errors become friendly reasons, and the step splitting and voice commands work. It needs no browser, Supabase or OpenAI key.
+- **Test 5, servings adjuster** ([`servings-adjuster.spec.ts`](tests/servings-adjuster.spec.ts)): a recipe for 4 servings with 200 g of rice, 2 eggs, salt with no amount and the step "Add 2 cups of water." shows 250 g of rice, 2.5 eggs, salt with no amount and "Add 2 cups of water (4 servings)." after one click on +. The same file checks the math and which step sentences get the servings (no browser), the Edit form warning, and a meal plan: + updates the shopping list, is still there after a reload, the recipe page opened from the plan starts at the same servings, and fewer servings than the plan needs shows a warning. The meal plan test needs migration 008.
 
 ```bash
 npx playwright install chromium   # first time only

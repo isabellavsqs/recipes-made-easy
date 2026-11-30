@@ -1,6 +1,7 @@
 import { getCurrentUser } from "@/lib/auth";
 import { isPhrase, PHRASES, spokenStep, splitSteps } from "@/lib/hands-free-core";
 import { getRecipe } from "@/lib/recipes";
+import { annotateInstructions } from "@/lib/servings";
 import { getOrCreateAudio, supabaseAudioStore } from "@/lib/tts";
 
 // GET /api/step-audio?recipe=12&step=0 → the MP3 of step 1 of recipe 12.
@@ -29,7 +30,17 @@ export async function GET(request: Request) {
       return Response.json({ error: "Unknown step." }, { status: 400 });
     }
     const recipe = await getRecipe(recipeId);
-    const steps = recipe ? splitSteps(recipe.instructions) : [];
+    // The same text as the recipe page, with "(4 servings)" after sentences
+    // with an ingredient amount (servings adjuster, feature 5).
+    const steps = recipe
+      ? splitSteps(
+          annotateInstructions(
+            recipe.instructions,
+            recipe.base_servings,
+            recipe.ingredients.map((i) => i.name),
+          ),
+        )
+      : [];
     if (step >= steps.length) return Response.json({ error: "Unknown step." }, { status: 404 });
     text = spokenStep(steps, step);
   }
