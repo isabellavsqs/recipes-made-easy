@@ -10,6 +10,8 @@ import { formatQuantity } from "../recipe-card";
 import { RecipeImage } from "../recipe-image";
 import { StarButton } from "../star-button";
 import { DeleteRecipeButton } from "./delete-recipe-button";
+import { HandsFree } from "./hands-free";
+import { splitSteps } from "@/lib/hands-free-core";
 import { EstimatesNote } from "../../estimates-note";
 
 export const metadata: Metadata = { title: "Recipe · Recipes Made Easy" };
@@ -107,7 +109,10 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
             </section>
 
             <section>
-              <h2 className="mb-3 font-serif text-xl">Instructions</h2>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-serif text-xl">Instructions</h2>
+                <HandsFree recipeId={recipe.id} title={recipe.title} steps={splitSteps(recipe.instructions)} />
+              </div>
               <p className="whitespace-pre-line leading-relaxed">{recipe.instructions}</p>
             </section>
           </div>
