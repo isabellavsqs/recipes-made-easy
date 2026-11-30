@@ -10,7 +10,7 @@ Every table has **Row Level Security** turned on, so the database itself checks 
 | Accounts | `users`, `profiles` |
 | My preferences | `user_goals`, `user_allergies`, `user_dislikes`, `user_appliances` |
 | Lookup lists | `goals`, `allergies`, `appliances` |
-| Recipes | `recipes`, `ingredients`, `recipe_ingredients`, `recipe_allergen_tags`, `recipe_appliances` |
+| Recipes | `recipes`, `ingredients`, `ingredient_nutrition`, `recipe_ingredients`, `recipe_allergen_tags`, `recipe_appliances` |
 | Hands-free mode | `step_audio` |
 | Stars (junction table) | `stars` |
 | Meal plans | `meal_plans`, `meal_plan_items` |
@@ -112,8 +112,23 @@ Each row says "this user has this goal / allergy / appliance / dislike". The PK 
 | source_url | text | where a seed recipe came from |
 | image_url, image_credit | text | Photo and its credit: Unsplash for the first 30 library recipes, TheMealDB for the imported ones |
 | themealdb_id | text | Unique. The TheMealDB recipe it was imported from (added in `006`, TEAM-PLAN.md feature 1). Empty for all other recipes, and stops the same recipe from being imported twice |
+| kcal_per_serving, protein_g_per_serving, carbs_g_per_serving, fat_g_per_serving | number | Nutrition per serving from USDA (added in `007`, TEAM-PLAN.md feature 2). Empty until calculated, or if USDA couldn't be reached |
+| nutrition_skipped | list of text | Ingredients that couldn't be counted (no USDA match, no amount, or a unit like "handful"). Empty if all were counted (`007`) |
 | created_by_user_id | uuid | FK → users. Empty only for seed recipes |
 | created_at | date/time | used for "newest first" |
+
+### ingredient_nutrition (one-to-one with ingredients, added in `007`)
+What USDA FoodData Central told us about each ingredient, so we never ask twice (TEAM-PLAN.md feature 2). A row with an empty `fdc_id` means "looked up, no match".
+
+| Column | Type | Notes |
+|---|---|---|
+| ingredient_id | number | PK, FK → ingredients |
+| fdc_id | number | The matched USDA food. Empty if there is no match |
+| fdc_description | text | The USDA food's name, so we can check the match |
+| kcal_per_100g, protein_g_per_100g, carbs_g_per_100g, fat_g_per_100g | number | Empty if there is no match |
+| grams_per_cup | number | Turns cups, tablespoons and teaspoons into grams |
+| grams_per_piece | number | Turns amounts like "1 onion" into grams |
+| fetched_at | date/time | When we asked USDA |
 
 ### recipe_ingredients, recipe_allergen_tags, recipe_appliances (many-to-many)
 
@@ -161,6 +176,7 @@ The saved OpenAI audio for each step that has been read aloud, so the same text 
 |---|---|
 | Seed recipes (shared library) | Every logged-in user can read them. Nobody can edit them from the app |
 | My own recipes | Only I can read, edit or delete them |
+| Ingredient nutrition | Readable for every ingredient I can see. I can only add or change it for my own custom ingredients (shared ones are filled in by `scripts/nutrition/load.mts`) |
 | Profile, goals, allergies, dislikes, appliances, stars, meal plans | Only the user they belong to |
 | Lookup lists | Every logged-in user can read them |
 | Step audio (`step_audio` and the `step-audio` bucket) | No user can read or write it directly. Only our server, with the Supabase secret key, saves and loads it. Users hear it through `/api/step-audio`, which first checks they can read the recipe |

@@ -2,6 +2,7 @@ import "server-only";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { RecipeInput } from "@/lib/recipe-validation";
+import { recalculateRecipeNutrition } from "@/lib/nutrition";
 
 // Every function here starts from the logged-in user. Row Level Security in
 // the database is the second safety net (see schema.md).
@@ -34,6 +35,13 @@ export type Recipe = RecipeSummary & {
   image_credit: string | null;
   // Set for the recipes imported from TheMealDB (TEAM-PLAN.md feature 1).
   themealdb_id: string | null;
+  // Nutrition per serving from USDA (TEAM-PLAN.md feature 2). Empty until
+  // calculated; nutrition_skipped names the ingredients that couldn't be counted.
+  kcal_per_serving: number | null;
+  protein_g_per_serving: number | null;
+  carbs_g_per_serving: number | null;
+  fat_g_per_serving: number | null;
+  nutrition_skipped: string[];
   created_by_user_id: string | null;
   ingredients: RecipeIngredient[];
   allergens: Option[];
@@ -103,6 +111,7 @@ export async function getRecipe(id: number): Promise<Recipe | null> {
     .from("recipes")
     .select(
       `${SUMMARY_COLUMNS}, instructions, source_type, source_url, image_credit, themealdb_id, created_by_user_id,
+       kcal_per_serving, protein_g_per_serving, carbs_g_per_serving, fat_g_per_serving, nutrition_skipped,
        recipe_ingredients (quantity, unit, ingredients (name)),
        recipe_allergen_tags (allergies (id, name)),
        recipe_appliances (appliances (id, name))`,
@@ -245,6 +254,15 @@ export async function saveRecipe(
   ];
   for (const result of await Promise.all(inserts)) {
     if (result && result.error) throw result.error;
+  }
+
+  // Nutrition per serving (TEAM-PLAN.md feature 2), recalculated on every
+  // save. The recipe is already saved, so a problem here never stops it: the
+  // page then says nutrition is not available yet.
+  try {
+    await recalculateRecipeNutrition(supabase, id, "custom");
+  } catch (error) {
+    console.error("Calculating nutrition failed:", error);
   }
 
   return id;

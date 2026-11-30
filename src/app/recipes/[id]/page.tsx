@@ -11,6 +11,7 @@ import { RecipeImage } from "../recipe-image";
 import { StarButton } from "../star-button";
 import { DeleteRecipeButton } from "./delete-recipe-button";
 import { HandsFree } from "./hands-free";
+import { NutritionFacts } from "./nutrition-facts";
 import { splitSteps } from "@/lib/hands-free-core";
 import { EstimatesNote } from "../../estimates-note";
 
@@ -91,6 +92,8 @@ export default async function RecipePage(props: PageProps<"/recipes/[id]">) {
               </div>
             ))}
           </dl>
+
+          <NutritionFacts {...recipe} />
 
           <div className="grid gap-8 sm:grid-cols-[1fr_1.6fr]">
             <section>
