@@ -219,5 +219,5 @@ Each member fills in their own row after their feature is merged. Reviews given 
 | Isabella | TheMealDB: 300 new recipes | | 8 | | | |
 | Bhavya | USDA FoodData Central: nutrition facts | | 8 | | | |
 | Austin | Gemini API: fridge photo recognition | | 6 | | | |
-| Karim | Hands-free mode | Shipped | 6 | 4 | 3 (#55, #52, #48) | Reading aloud moved from the browser's Web Speech API to OpenAI text-to-speech, called from our server and saved in Supabase, to meet the brief's "called from the server" and "saves something" rules; voice commands stayed on Web Speech. |
+| Karim | Hands-free mode | Changed | 6 | 4 | 3 (#55, #52, #48) | Reading aloud moved from the browser's Web Speech API to OpenAI text-to-speech, called from our server and saved in Supabase, to meet the brief's "called from the server" and "saves something" rules; voice commands stayed on Web Speech. |
 | Isabella | Servings adjuster (no API) | | 6 | | | |
