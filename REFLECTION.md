@@ -10,7 +10,13 @@ Each member, under their own name (200–300 words): the moment your API or your
 
 ### Isabella: TheMealDB (300 new recipes)
 
-*To be added by Isabella.*
+My feature added 300 shared recipes from TheMealDB. The plan expected the agent to estimate only what TheMealDB lacked (servings, times, costs). My biggest surprise was that the ingredient lists were sometimes wrong or incomplete.
+
+The clearest case was the recipe "Slow-cooked, Wadadli-spiced Cubano pork belly": its list of ingredients had no pork belly, so the agent's first import tagged it vegan. The good thing was that the agent found this issue in a small portion of the database (10 out of 300). However, allergens and diet tags are calculated from the list, so a missing ingredient means a missing allergen, which could become a safety problem.
+
+The agent caught it while rewording the steps: *"A 'slow-cooked pork belly' listed no pork belly, so it was tagged vegan. Other recipes used eggs, mayonnaise, flour or tahini in the steps without listing them, so their allergens were missing."* ([prompt log](prompts/themealdb.md)) It added the missing ingredients to the 10 recipes (the pork belly fix is in [`batch-10.json`](https://github.com/isabellavsqs/recipes-made-easy/blob/main/scripts/themealdb/estimates/batch-10.json#L166-L170)), then checked every recipe's steps against its allergens. Uncertain recipes were tagged on the safe side and flagged for me. My answer: *"I approve the allergen tags for the 26 recipes flagged. You were very conservative, which is very good. About the spot-check recipes: add eggs as allergen in the Beef stroganoff."* Even after the agent's check, my spot-check found one it had missed ([PR #57](https://github.com/isabellavsqs/recipes-made-easy/pull/57), commit [`7b5d688`](https://github.com/isabellavsqs/recipes-made-easy/commit/7b5d688)).
+
+My lessons: I should have evaluated TheMealDB's data more thoroughly before choosing it. I checked that it had enough recipes and that its terms let us store and change them, but not how clean the data was. Comparing a few more recipe APIs and reading what other developers said about their data quality might have led me to a different source that still met those requirements.
 
 ### Bhavya: USDA FoodData Central (nutrition facts)
 
