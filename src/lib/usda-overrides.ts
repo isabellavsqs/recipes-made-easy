@@ -15,6 +15,18 @@ export const USDA_OVERRIDES: Record<string, { fdcId: number; usda: string }> = {
   "chicken breast": { fdcId: 171077, usda: "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw" },
   "soy sauce": { fdcId: 174277, usda: "Soy sauce made from soy and wheat (shoyu)" },
   "canned diced tomatoes": { fdcId: 170051, usda: "Tomatoes, red, ripe, canned, packed in tomato juice" },
+  // Added after Isabella's review of PR #60
+  masarepa: { fdcId: 169694, usda: "Corn flour, masa, enriched, white" },
+};
+
+// Weight of one piece, chosen by hand, for foods where USDA only has a
+// slice: "1 crusty bread" in a recipe means a roll, not a slice.
+export const GRAMS_PER_PIECE: Record<string, number> = {
+  "crusty bread": 80, // one bread roll
+  baguette: 250, // one whole baguette
+  "cuban bread": 250,
+  ciabatta: 250,
+  shrimp: 15, // one large shrimp (USDA only gives ounces)
 };
 
 export function findOverride(ingredient: string) {
@@ -192,6 +204,11 @@ export const USDA_SYNONYMS: Record<string, string> = {
   "white asparagus": "asparagus raw",
   "vine leaves": "grape leaves raw",
   "egg wash": "egg whole raw fresh",
+  // Added after Isabella's review of PR #60. USDA has no manchego: Romano is
+  // the closest (also a hard sheep's-milk cheese).
+  manchego: "cheese romano",
+  "broad beans": "broadbeans fava beans mature seeds canned",
+  "serrano ham": "pork cured ham boneless regular unheated",
 };
 
 export function findSynonym(ingredient: string): string | null {

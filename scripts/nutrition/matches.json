@@ -51,7 +51,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 9.71,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 4
  },
  "apple": {
   "fdc_id": 171689,
@@ -91,7 +91,7 @@
   "carbs_g_per_100g": 11.12,
   "fat_g_per_100g": 0.39,
   "grams_per_cup": 155,
-  "grams_per_piece": null
+  "grams_per_piece": 35
  },
  "apricot jam": {
   "fdc_id": 170645,
@@ -101,7 +101,7 @@
   "carbs_g_per_100g": 64.4,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 320,
-  "grams_per_piece": null
+  "grams_per_piece": 14
  },
  "arugula": {
   "fdc_id": 169387,
@@ -111,7 +111,7 @@
   "carbs_g_per_100g": 3.65,
   "fat_g_per_100g": 0.66,
   "grams_per_cup": 20,
-  "grams_per_piece": null
+  "grams_per_piece": 2
  },
  "asparagus": {
   "fdc_id": 168389,
@@ -121,7 +121,7 @@
   "carbs_g_per_100g": 3.88,
   "fat_g_per_100g": 0.12,
   "grams_per_cup": 134,
-  "grams_per_piece": null
+  "grams_per_piece": 16
  },
  "avocado": {
   "fdc_id": 171706,
@@ -141,7 +141,7 @@
   "carbs_g_per_100g": 3.63,
   "fat_g_per_100g": 0.39,
   "grams_per_cup": 30,
-  "grams_per_piece": null
+  "grams_per_piece": 340
  },
  "bacon": {
   "fdc_id": 168277,
@@ -151,7 +151,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 37.13,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "baguette": {
   "fdc_id": 174091,
@@ -161,7 +161,7 @@
   "carbs_g_per_100g": 49.1,
   "fat_g_per_100g": 1.04,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 250
  },
  "baked beans": {
   "fdc_id": 173731,
@@ -342,7 +342,7 @@
   "carbs_g_per_100g": 9.56,
   "fat_g_per_100g": 0.17,
   "grams_per_cup": 136,
-  "grams_per_piece": null
+  "grams_per_piece": 82
  },
  "bell pepper": {
   "fdc_id": 170427,
@@ -383,7 +383,7 @@
   "carbs_g_per_100g": 5.61,
   "fat_g_per_100g": 6.87,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "black pepper": {
   "fdc_id": 170931,
@@ -393,7 +393,7 @@
   "carbs_g_per_100g": 63.95,
   "fat_g_per_100g": 3.26,
   "grams_per_cup": 110.4,
-  "grams_per_piece": null
+  "grams_per_piece": 0.1
  },
  "black pudding": null,
  "blueberries": {
@@ -404,7 +404,7 @@
   "carbs_g_per_100g": 14.49,
   "fat_g_per_100g": 0.33,
   "grams_per_cup": 148,
-  "grams_per_piece": null
+  "grams_per_piece": 1.36
  },
  "bok choy": {
   "fdc_id": 170390,
@@ -414,7 +414,7 @@
   "carbs_g_per_100g": 2.18,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 70,
-  "grams_per_piece": null
+  "grams_per_piece": 840
  },
  "borlotti beans": null,
  "bouquet garni": null,
@@ -427,7 +427,7 @@
   "carbs_g_per_100g": 49.42,
   "fat_g_per_100g": 3.33,
   "grams_per_cup": 35,
-  "grams_per_piece": null
+  "grams_per_piece": 29
  },
  "bread flour": {
   "fdc_id": 168896,
@@ -459,7 +459,16 @@
   "grams_per_cup": 220,
   "grams_per_piece": 384
  },
- "broad beans": null,
+ "broad beans": {
+  "fdc_id": 173754,
+  "fdc_description": "Broadbeans (fava beans), mature seeds, canned",
+  "kcal_per_100g": 71,
+  "protein_g_per_100g": 5.47,
+  "carbs_g_per_100g": 12.41,
+  "fat_g_per_100g": 0.22,
+  "grams_per_cup": 256,
+  "grams_per_piece": null
+ },
  "broccoli": {
   "fdc_id": 170379,
   "fdc_description": "Broccoli, raw",
@@ -468,7 +477,7 @@
   "carbs_g_per_100g": 6.64,
   "fat_g_per_100g": 0.37,
   "grams_per_cup": 88,
-  "grams_per_piece": null
+  "grams_per_piece": 608
  },
  "broccolini": null,
  "brown lentils": {
@@ -519,7 +528,7 @@
   "carbs_g_per_100g": 0.06,
   "fat_g_per_100g": 81.11,
   "grams_per_cup": 227,
-  "grams_per_piece": null
+  "grams_per_piece": 5
  },
  "butter beans": {
   "fdc_id": 174254,
@@ -549,7 +558,7 @@
   "carbs_g_per_100g": 5.8,
   "fat_g_per_100g": 0.1,
   "grams_per_cup": 89,
-  "grams_per_piece": null
+  "grams_per_piece": 908
  },
  "cabbage leaves": null,
  "cajun": null,
@@ -684,7 +693,7 @@
   "carbs_g_per_100g": 2.97,
   "fat_g_per_100g": 0.17,
   "grams_per_cup": 101,
-  "grams_per_piece": null
+  "grams_per_piece": 40
  },
  "celery salt": {
   "fdc_id": 173468,
@@ -694,7 +703,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 0,
   "grams_per_cup": 292,
-  "grams_per_piece": null
+  "grams_per_piece": 0.4
  },
  "cheddar cheese": {
   "fdc_id": 173414,
@@ -704,7 +713,7 @@
   "carbs_g_per_100g": 3.37,
   "fat_g_per_100g": 33.31,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "cheese": {
   "fdc_id": 172175,
@@ -714,7 +723,7 @@
   "carbs_g_per_100g": 2.34,
   "fat_g_per_100g": 28.74,
   "grams_per_cup": 135,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "cheese curds": {
   "fdc_id": 173414,
@@ -724,7 +733,7 @@
   "carbs_g_per_100g": 3.37,
   "fat_g_per_100g": 33.31,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "cherry tomatoes": {
   "fdc_id": 170457,
@@ -794,7 +803,7 @@
   "carbs_g_per_100g": 0.11,
   "fat_g_per_100g": 9.2,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 130
  },
  "chicken legs": {
   "fdc_id": 172378,
@@ -804,7 +813,7 @@
   "carbs_g_per_100g": 0.17,
   "fat_g_per_100g": 15.95,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 344
  },
  "chicken stock cube": null,
  "chicken thighs": {
@@ -815,7 +824,7 @@
   "carbs_g_per_100g": 0.25,
   "fat_g_per_100g": 16.61,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 193
  },
  "chicken wings": {
   "fdc_id": 172390,
@@ -867,7 +876,7 @@
   "carbs_g_per_100g": 8.35,
   "fat_g_per_100g": 0.4,
   "grams_per_cup": 91,
-  "grams_per_piece": null
+  "grams_per_piece": 12
  },
  "chinese sesame paste": null,
  "chipotle peppers in adobo": null,
@@ -889,7 +898,7 @@
   "carbs_g_per_100g": 3.78,
   "fat_g_per_100g": 25.1,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 60
  },
  "chuck roast": {
   "fdc_id": 169495,
@@ -909,7 +918,7 @@
   "carbs_g_per_100g": 49.1,
   "fat_g_per_100g": 1.04,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 250
  },
  "cilantro": {
   "fdc_id": 169997,
@@ -919,7 +928,7 @@
   "carbs_g_per_100g": 3.67,
   "fat_g_per_100g": 0.52,
   "grams_per_cup": 16,
-  "grams_per_piece": null
+  "grams_per_piece": 2.22
  },
  "cinnamon stick": {
   "fdc_id": 171320,
@@ -999,7 +1008,7 @@
   "carbs_g_per_100g": 0.68,
   "fat_g_per_100g": 30.28,
   "grams_per_cup": 132,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "conch": {
   "fdc_id": 173720,
@@ -1029,7 +1038,7 @@
   "carbs_g_per_100g": 19.02,
   "fat_g_per_100g": 1.18,
   "grams_per_cup": 154,
-  "grams_per_piece": null
+  "grams_per_piece": 90
  },
  "corn on the cob": {
   "fdc_id": 169998,
@@ -1039,7 +1048,7 @@
   "carbs_g_per_100g": 18.7,
   "fat_g_per_100g": 1.35,
   "grams_per_cup": 145,
-  "grams_per_piece": null
+  "grams_per_piece": 102
  },
  "corn tortillas": {
   "fdc_id": 175036,
@@ -1049,7 +1058,7 @@
   "carbs_g_per_100g": 44.64,
   "fat_g_per_100g": 2.85,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 19
  },
  "cornmeal": {
   "fdc_id": 169750,
@@ -1129,7 +1138,7 @@
   "carbs_g_per_100g": 5.52,
   "fat_g_per_100g": 34.44,
   "grams_per_cup": 232,
-  "grams_per_piece": null
+  "grams_per_piece": 16
  },
  "creme fraiche": {
   "fdc_id": 171257,
@@ -1169,7 +1178,7 @@
   "carbs_g_per_100g": 49.1,
   "fat_g_per_100g": 1.04,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 80
  },
  "cuban bread": {
   "fdc_id": 174091,
@@ -1179,7 +1188,7 @@
   "carbs_g_per_100g": 49.1,
   "fat_g_per_100g": 1.04,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 250
  },
  "cucumber": {
   "fdc_id": 169225,
@@ -1219,7 +1228,7 @@
   "carbs_g_per_100g": 4.1,
   "fat_g_per_100g": 0.1,
   "grams_per_cup": 116,
-  "grams_per_piece": null
+  "grams_per_piece": 338
  },
  "dark soy sauce": {
   "fdc_id": 174277,
@@ -1229,7 +1238,7 @@
   "carbs_g_per_100g": 4.93,
   "fat_g_per_100g": 0.57,
   "grams_per_cup": 255,
-  "grams_per_piece": null
+  "grams_per_piece": 8.9
  },
  "desiccated coconut": {
   "fdc_id": 168585,
@@ -1282,7 +1291,7 @@
   "carbs_g_per_100g": 62.64,
   "fat_g_per_100g": 0.51,
   "grams_per_cup": 130,
-  "grams_per_piece": null
+  "grams_per_piece": 3.5
  },
  "dried chickpeas": {
   "fdc_id": 173756,
@@ -1383,7 +1392,7 @@
   "carbs_g_per_100g": 28.54,
   "fat_g_per_100g": 4.51,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 80
  },
  "egg wash": {
   "fdc_id": 171287,
@@ -1413,7 +1422,7 @@
   "carbs_g_per_100g": 5.88,
   "fat_g_per_100g": 0.18,
   "grams_per_cup": 82,
-  "grams_per_piece": null
+  "grams_per_piece": 548
  },
  "eggs": {
   "fdc_id": 171287,
@@ -1443,7 +1452,7 @@
   "carbs_g_per_100g": 1.44,
   "fat_g_per_100g": 30.99,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "enchilada sauce": {
   "fdc_id": 174074,
@@ -1463,7 +1472,7 @@
   "carbs_g_per_100g": 50.17,
   "fat_g_per_100g": 1.75,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 57
  },
  "english mustard": {
   "fdc_id": 172234,
@@ -1483,7 +1492,7 @@
   "carbs_g_per_100g": 1.18,
   "fat_g_per_100g": 5.26,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 455
  },
  "fajita seasoning": null,
  "falafel": {
@@ -1494,7 +1503,7 @@
   "carbs_g_per_100g": 31.84,
   "fat_g_per_100g": 17.8,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "farfalle": {
   "fdc_id": 172025,
@@ -1514,7 +1523,7 @@
   "carbs_g_per_100g": 7.3,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 87,
-  "grams_per_piece": null
+  "grams_per_piece": 234
  },
  "fennel bulb": {
   "fdc_id": 169385,
@@ -1524,7 +1533,7 @@
   "carbs_g_per_100g": 7.3,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 87,
-  "grams_per_piece": null
+  "grams_per_piece": 234
  },
  "fennel seeds": {
   "fdc_id": 171323,
@@ -1556,7 +1565,7 @@
   "carbs_g_per_100g": 3.88,
   "fat_g_per_100g": 21.49,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "fettuccine": {
   "fdc_id": 172025,
@@ -1576,7 +1585,7 @@
   "carbs_g_per_100g": 52.6,
   "fat_g_per_100g": 6,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 19
  },
  "fish sauce": {
   "fdc_id": 174531,
@@ -1606,7 +1615,7 @@
   "carbs_g_per_100g": 49.38,
   "fat_g_per_100g": 7.99,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 30
  },
  "flour tortillas": {
   "fdc_id": 175037,
@@ -1616,7 +1625,7 @@
   "carbs_g_per_100g": 49.38,
   "fat_g_per_100g": 7.99,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 30
  },
  "freekeh": null,
  "fresh basil": {
@@ -1627,7 +1636,7 @@
   "carbs_g_per_100g": 2.65,
   "fat_g_per_100g": 0.64,
   "grams_per_cup": 24,
-  "grams_per_piece": null
+  "grams_per_piece": 0.5
  },
  "fresh dill": {
   "fdc_id": 172233,
@@ -1637,7 +1646,7 @@
   "carbs_g_per_100g": 7.02,
   "fat_g_per_100g": 1.12,
   "grams_per_cup": 8.9,
-  "grams_per_piece": null
+  "grams_per_piece": 0.2
  },
  "fresh ginger": {
   "fdc_id": 169231,
@@ -1647,7 +1656,7 @@
   "carbs_g_per_100g": 17.77,
   "fat_g_per_100g": 0.75,
   "grams_per_cup": 96,
-  "grams_per_piece": null
+  "grams_per_piece": 2.2
  },
  "fresh mint": {
   "fdc_id": 173475,
@@ -1657,7 +1666,7 @@
   "carbs_g_per_100g": 8.41,
   "fat_g_per_100g": 0.73,
   "grams_per_cup": 91.2,
-  "grams_per_piece": null
+  "grams_per_piece": 0.15
  },
  "fresh rosemary": {
   "fdc_id": 173473,
@@ -1698,7 +1707,7 @@
   "carbs_g_per_100g": 17.77,
   "fat_g_per_100g": 0.75,
   "grams_per_cup": 96,
-  "grams_per_piece": null
+  "grams_per_piece": 2.2
  },
  "garam masala": {
   "fdc_id": 170924,
@@ -1749,7 +1758,7 @@
   "carbs_g_per_100g": 17.77,
   "fat_g_per_100g": 0.75,
   "grams_per_cup": 96,
-  "grams_per_piece": null
+  "grams_per_piece": 2.2
  },
  "ginger paste": {
   "fdc_id": 169231,
@@ -1759,7 +1768,7 @@
   "carbs_g_per_100g": 17.77,
   "fat_g_per_100g": 0.75,
   "grams_per_cup": 96,
-  "grams_per_piece": null
+  "grams_per_piece": 2.2
  },
  "goat cheese": {
   "fdc_id": 172197,
@@ -1830,7 +1839,7 @@
   "carbs_g_per_100g": 6.97,
   "fat_g_per_100g": 0.22,
   "grams_per_cup": 100,
-  "grams_per_piece": null
+  "grams_per_piece": 5.5
  },
  "green bell pepper": {
   "fdc_id": 170427,
@@ -1850,7 +1859,7 @@
   "carbs_g_per_100g": 9.46,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 45
  },
  "green curry paste": null,
  "green lentils": {
@@ -1871,7 +1880,7 @@
   "carbs_g_per_100g": 3.84,
   "fat_g_per_100g": 15.32,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 2.7
  },
  "green onions": {
   "fdc_id": 170006,
@@ -1881,7 +1890,7 @@
   "carbs_g_per_100g": 5.74,
   "fat_g_per_100g": 0.47,
   "grams_per_cup": 71,
-  "grams_per_piece": null
+  "grams_per_piece": 12
  },
  "green salsa": null,
  "ground allspice": {
@@ -2004,7 +2013,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 7.66,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 114
  },
  "gruyère cheese": {
   "fdc_id": 171242,
@@ -2014,7 +2023,7 @@
   "carbs_g_per_100g": 0.36,
   "fat_g_per_100g": 32.34,
   "grams_per_cup": 108,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "ham": {
   "fdc_id": 173864,
@@ -2024,7 +2033,7 @@
   "carbs_g_per_100g": 3.63,
   "fat_g_per_100g": 8.8,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "hard taco shells": {
   "fdc_id": 172800,
@@ -2085,7 +2094,7 @@
   "carbs_g_per_100g": 82.4,
   "fat_g_per_100g": 0,
   "grams_per_cup": 339,
-  "grams_per_piece": null
+  "grams_per_piece": 14
  },
  "horseradish": {
   "fdc_id": 173472,
@@ -2125,7 +2134,7 @@
   "carbs_g_per_100g": 2.97,
   "fat_g_per_100g": 24.26,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 101
  },
  "italian seasoning": {
   "fdc_id": 171328,
@@ -2145,7 +2154,7 @@
   "carbs_g_per_100g": 6.5,
   "fat_g_per_100g": 0.37,
   "grams_per_cup": 90,
-  "grams_per_piece": null
+  "grams_per_piece": 14
  },
  "jamaican curry powder": null,
  "japanese eggplant": {
@@ -2156,7 +2165,7 @@
   "carbs_g_per_100g": 5.88,
   "fat_g_per_100g": 0.18,
   "grams_per_cup": 82,
-  "grams_per_piece": null
+  "grams_per_piece": 548
  },
  "jasmine rice": {
   "fdc_id": 169756,
@@ -2189,7 +2198,7 @@
   "carbs_g_per_100g": 5.61,
   "fat_g_per_100g": 6.87,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "kale": {
   "fdc_id": 168421,
@@ -2209,7 +2218,7 @@
   "carbs_g_per_100g": 27.4,
   "fat_g_per_100g": 0.1,
   "grams_per_cup": 240,
-  "grams_per_piece": null
+  "grams_per_piece": 9
  },
  "khus khus": null,
  "kidney beans": {
@@ -2311,7 +2320,7 @@
   "carbs_g_per_100g": 14.15,
   "fat_g_per_100g": 0.3,
   "grams_per_cup": 89,
-  "grams_per_piece": null
+  "grams_per_piece": 89
  },
  "lemon": {
   "fdc_id": 167746,
@@ -2331,7 +2340,7 @@
   "carbs_g_per_100g": 6.9,
   "fat_g_per_100g": 0.24,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 5.9
  },
  "lemon zest": {
   "fdc_id": 167749,
@@ -2371,7 +2380,7 @@
   "carbs_g_per_100g": 3.29,
   "fat_g_per_100g": 0.3,
   "grams_per_cup": 47,
-  "grams_per_piece": null
+  "grams_per_piece": 6
  },
  "liège syrup": null,
  "lime": {
@@ -2392,7 +2401,7 @@
   "carbs_g_per_100g": 8.42,
   "fat_g_per_100g": 0.07,
   "grams_per_cup": 242,
-  "grams_per_piece": null
+  "grams_per_piece": 44
  },
  "linguine": {
   "fdc_id": 172025,
@@ -2417,7 +2426,16 @@
   "grams_per_piece": 112
  },
  "malt vinegar": null,
- "manchego": null,
+ "manchego": {
+  "fdc_id": 171249,
+  "fdc_description": "Cheese, romano",
+  "kcal_per_100g": 387,
+  "protein_g_per_100g": 31.8,
+  "carbs_g_per_100g": 3.63,
+  "fat_g_per_100g": 26.94,
+  "grams_per_cup": null,
+  "grams_per_piece": null
+ },
  "maple syrup": {
   "fdc_id": 170276,
   "fdc_description": "Syrup, maple, Canadian",
@@ -2426,9 +2444,18 @@
   "carbs_g_per_100g": 67.38,
   "fat_g_per_100g": 0,
   "grams_per_cup": null,
+  "grams_per_piece": 1.33
+ },
+ "masarepa": {
+  "fdc_id": 169694,
+  "fdc_description": "Corn flour, masa, enriched, white",
+  "kcal_per_100g": 363,
+  "protein_g_per_100g": 8.46,
+  "carbs_g_per_100g": 76.59,
+  "fat_g_per_100g": 3.69,
+  "grams_per_cup": 114,
   "grams_per_piece": null
  },
- "masarepa": null,
  "mascarpone": {
   "fdc_id": 173418,
   "fdc_description": "Cheese, cream",
@@ -2437,7 +2464,7 @@
   "carbs_g_per_100g": 5.52,
   "fat_g_per_100g": 34.44,
   "grams_per_cup": 232,
-  "grams_per_piece": null
+  "grams_per_piece": 16
  },
  "massaman curry paste": null,
  "mayonnaise": {
@@ -2448,7 +2475,7 @@
   "carbs_g_per_100g": 0.57,
   "fat_g_per_100g": 74.85,
   "grams_per_cup": 220,
-  "grams_per_piece": null
+  "grams_per_piece": 10
  },
  "milk": {
   "fdc_id": 171265,
@@ -2458,7 +2485,7 @@
   "carbs_g_per_100g": 4.8,
   "fat_g_per_100g": 3.25,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 976
  },
  "mirin": {
   "fdc_id": 167723,
@@ -2467,7 +2494,7 @@
   "protein_g_per_100g": 0.5,
   "carbs_g_per_100g": 5,
   "fat_g_per_100g": 0,
-  "grams_per_cup": null,
+  "grams_per_cup": 232.8,
   "grams_per_piece": null
  },
  "mixed beef cuts": null,
@@ -2479,7 +2506,7 @@
   "carbs_g_per_100g": 47.4,
   "fat_g_per_100g": 5.6,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 44
  },
  "monkfish": {
   "fdc_id": 173676,
@@ -2499,7 +2526,7 @@
   "carbs_g_per_100g": 0.68,
   "fat_g_per_100g": 30.28,
   "grams_per_cup": 132,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "morcilla": null,
  "morning glory": null,
@@ -2511,7 +2538,7 @@
   "carbs_g_per_100g": 2.4,
   "fat_g_per_100g": 22.14,
   "grams_per_cup": 112,
-  "grams_per_piece": null
+  "grams_per_piece": 28.33
  },
  "mulukhiyah": null,
  "mushrooms": {
@@ -2634,7 +2661,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 0,
   "grams_per_cup": 292,
-  "grams_per_piece": null
+  "grams_per_piece": 0.4
  },
  "orange": {
   "fdc_id": 169918,
@@ -2757,7 +2784,7 @@
   "carbs_g_per_100g": 6.33,
   "fat_g_per_100g": 0.79,
   "grams_per_cup": 60,
-  "grams_per_piece": null
+  "grams_per_piece": 1
  },
  "parsnips": {
   "fdc_id": 170417,
@@ -2870,7 +2897,7 @@
   "carbs_g_per_100g": 13.08,
   "fat_g_per_100g": 68.37,
   "grams_per_cup": 135,
-  "grams_per_piece": null
+  "grams_per_piece": 0.17
  },
  "pinto beans": {
   "fdc_id": 175199,
@@ -2890,7 +2917,7 @@
   "carbs_g_per_100g": 55.89,
   "fat_g_per_100g": 1.71,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 64
  },
  "pitted black olives": {
   "fdc_id": 169095,
@@ -2900,7 +2927,7 @@
   "carbs_g_per_100g": 5.61,
   "fat_g_per_100g": 6.87,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "plain yogurt": {
   "fdc_id": 171284,
@@ -2930,7 +2957,7 @@
   "carbs_g_per_100g": 9.46,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 45
  },
  "pointed cabbage": {
   "fdc_id": 169336,
@@ -2940,7 +2967,7 @@
   "carbs_g_per_100g": 5.37,
   "fat_g_per_100g": 0.18,
   "grams_per_cup": 70,
-  "grams_per_piece": null
+  "grams_per_piece": 908
  },
  "pomegranate": {
   "fdc_id": 169134,
@@ -2950,7 +2977,7 @@
   "carbs_g_per_100g": 18.7,
   "fat_g_per_100g": 1.17,
   "grams_per_cup": 174,
-  "grams_per_piece": null
+  "grams_per_piece": 282
  },
  "pork": {
   "fdc_id": 167818,
@@ -2960,7 +2987,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 12.58,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 117
  },
  "pork back ribs": {
   "fdc_id": 168299,
@@ -2990,7 +3017,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 9.03,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 199
  },
  "pork knuckle": null,
  "pork shoulder": {
@@ -3011,7 +3038,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 3.53,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 505
  },
  "potatoes": {
   "fdc_id": 170026,
@@ -3021,7 +3048,7 @@
   "carbs_g_per_100g": 17.49,
   "fat_g_per_100g": 0.09,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 213
  },
  "prosciutto": null,
  "prunes": {
@@ -3032,7 +3059,7 @@
   "carbs_g_per_100g": 63.88,
   "fat_g_per_100g": 0.38,
   "grams_per_cup": 174,
-  "grams_per_piece": null
+  "grams_per_piece": 9.5
  },
  "puff pastry": {
   "fdc_id": 172790,
@@ -3042,7 +3069,7 @@
   "carbs_g_per_100g": 45.1,
   "fat_g_per_100g": 38.1,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 47
  },
  "pumpkin": {
   "fdc_id": 168448,
@@ -3102,7 +3129,7 @@
   "carbs_g_per_100g": 60.26,
   "fat_g_per_100g": 17.59,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 5.8
  },
  "ras el hanout": null,
  "raw vegetables": {
@@ -3113,7 +3140,7 @@
   "carbs_g_per_100g": 13.47,
   "fat_g_per_100g": 0.52,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 1134
  },
  "red bell pepper": {
   "fdc_id": 170108,
@@ -3133,7 +3160,7 @@
   "carbs_g_per_100g": 7.37,
   "fat_g_per_100g": 0.16,
   "grams_per_cup": 70,
-  "grams_per_piece": null
+  "grams_per_piece": 839
  },
  "red chili": {
   "fdc_id": 170106,
@@ -3143,7 +3170,7 @@
   "carbs_g_per_100g": 8.81,
   "fat_g_per_100g": 0.44,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 45
  },
  "red curry paste": null,
  "red onion": {
@@ -3193,7 +3220,7 @@
   "protein_g_per_100g": 0.07,
   "carbs_g_per_100g": 2.61,
   "fat_g_per_100g": 0,
-  "grams_per_cup": null,
+  "grams_per_cup": 235.2,
   "grams_per_piece": null
  },
  "red wine vinegar": {
@@ -3285,7 +3312,7 @@
   "carbs_g_per_100g": 3.29,
   "fat_g_per_100g": 0.3,
   "grams_per_cup": 47,
-  "grams_per_piece": null
+  "grams_per_piece": 6
  },
  "rutabaga": {
   "fdc_id": 168454,
@@ -3305,7 +3332,7 @@
   "carbs_g_per_100g": 48.3,
   "fat_g_per_100g": 3.3,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 7
  },
  "saffron": {
   "fdc_id": 170934,
@@ -3324,7 +3351,7 @@
   "protein_g_per_100g": 0.5,
   "carbs_g_per_100g": 5,
   "fat_g_per_100g": 0,
-  "grams_per_cup": null,
+  "grams_per_cup": 232.8,
   "grams_per_piece": null
  },
  "salmon fillet": {
@@ -3355,7 +3382,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 0,
   "grams_per_cup": 292,
-  "grams_per_piece": null
+  "grams_per_piece": 0.4
  },
  "salt cod": {
   "fdc_id": 174190,
@@ -3395,7 +3422,7 @@
   "carbs_g_per_100g": 2.97,
   "fat_g_per_100g": 24.26,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 101
  },
  "scotch bonnet pepper": {
   "fdc_id": 170106,
@@ -3405,7 +3432,7 @@
   "carbs_g_per_100g": 8.81,
   "fat_g_per_100g": 0.44,
   "grams_per_cup": 150,
-  "grams_per_piece": null
+  "grams_per_piece": 45
  },
  "seafood stock": null,
  "self-raising flour": {
@@ -3418,7 +3445,16 @@
   "grams_per_cup": 125,
   "grams_per_piece": null
  },
- "serrano ham": null,
+ "serrano ham": {
+  "fdc_id": 168295,
+  "fdc_description": "Pork, cured, ham, boneless, extra lean and regular, unheated",
+  "kcal_per_100g": 162,
+  "protein_g_per_100g": 18.26,
+  "carbs_g_per_100g": 2.28,
+  "fat_g_per_100g": 8.39,
+  "grams_per_cup": 140,
+  "grams_per_piece": 28
+ },
  "sesame oil": {
   "fdc_id": 171016,
   "fdc_description": "Oil, sesame, salad or cooking",
@@ -3456,7 +3492,7 @@
   "protein_g_per_100g": 0.5,
   "carbs_g_per_100g": 5,
   "fat_g_per_100g": 0,
-  "grams_per_cup": null,
+  "grams_per_cup": 232.8,
   "grams_per_piece": null
  },
  "sherry vinegar": {
@@ -3507,7 +3543,7 @@
   "carbs_g_per_100g": 3.37,
   "fat_g_per_100g": 33.31,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 28
  },
  "shrimp": {
   "fdc_id": 175179,
@@ -3517,7 +3553,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 0.51,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "shrimp paste": null,
  "shrimp stock": null,
@@ -3550,7 +3586,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 0.96,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "smoked paprika": {
   "fdc_id": 171329,
@@ -3570,7 +3606,7 @@
   "carbs_g_per_100g": 0,
   "fat_g_per_100g": 4.32,
   "grams_per_cup": 136,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "snow peas": {
   "fdc_id": 170010,
@@ -3580,7 +3616,7 @@
   "carbs_g_per_100g": 7.55,
   "fat_g_per_100g": 0.2,
   "grams_per_cup": 63,
-  "grams_per_piece": null
+  "grams_per_piece": 3.4
  },
  "sour cream": {
   "fdc_id": 171257,
@@ -3602,7 +3638,7 @@
   "carbs_g_per_100g": 4.93,
   "fat_g_per_100g": 0.57,
   "grams_per_cup": 255,
-  "grams_per_piece": null
+  "grams_per_piece": 8.9
  },
  "soya milk": {
   "fdc_id": 172446,
@@ -3642,7 +3678,7 @@
   "carbs_g_per_100g": 3.63,
   "fat_g_per_100g": 0.39,
   "grams_per_cup": 30,
-  "grams_per_piece": null
+  "grams_per_piece": 340
  },
  "squash": {
   "fdc_id": 170487,
@@ -3692,7 +3728,7 @@
   "carbs_g_per_100g": 2.34,
   "fat_g_per_100g": 28.74,
   "grams_per_cup": 135,
-  "grams_per_piece": null
+  "grams_per_piece": 17
  },
  "stir-fry vegetables": null,
  "stock cubes": null,
@@ -3726,7 +3762,7 @@
   "carbs_g_per_100g": 20.12,
   "fat_g_per_100g": 0.05,
   "grams_per_cup": 133,
-  "grams_per_piece": null
+  "grams_per_piece": 130
  },
  "swiss cheese": {
   "fdc_id": 171251,
@@ -3736,7 +3772,7 @@
   "carbs_g_per_100g": 1.44,
   "fat_g_per_100g": 30.99,
   "grams_per_cup": 244,
-  "grams_per_piece": null
+  "grams_per_piece": 15
  },
  "taco seasoning": {
   "fdc_id": 172243,
@@ -3797,7 +3833,7 @@
   "carbs_g_per_100g": 2.65,
   "fat_g_per_100g": 0.64,
   "grams_per_cup": 24,
-  "grams_per_piece": null
+  "grams_per_piece": 0.5
  },
  "tofu": {
   "fdc_id": 172475,
@@ -3807,7 +3843,7 @@
   "carbs_g_per_100g": 2.78,
   "fat_g_per_100g": 8.72,
   "grams_per_cup": 252,
-  "grams_per_piece": null
+  "grams_per_piece": 324
  },
  "tomato paste": {
   "fdc_id": 170459,
@@ -3933,7 +3969,7 @@
   "carbs_g_per_100g": 1.02,
   "fat_g_per_100g": 0.07,
   "grams_per_cup": 220,
-  "grams_per_piece": null
+  "grams_per_piece": 928
  },
  "vegetable oil": {
   "fdc_id": 172336,
@@ -3954,7 +3990,7 @@
   "carbs_g_per_100g": 13.47,
   "fat_g_per_100g": 0.52,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 1134
  },
  "vermicelli pasta": {
   "fdc_id": 172025,
@@ -3975,7 +4011,7 @@
   "carbs_g_per_100g": 17.31,
   "fat_g_per_100g": 2.12,
   "grams_per_cup": 14,
-  "grams_per_piece": null
+  "grams_per_piece": 3
  },
  "vinegar": {
   "fdc_id": 172237,
@@ -4015,7 +4051,7 @@
   "carbs_g_per_100g": 12.3,
   "fat_g_per_100g": 0.06,
   "grams_per_cup": 140,
-  "grams_per_piece": null
+  "grams_per_piece": 7
  },
  "wheat berries": null,
  "white asparagus": {
@@ -4026,7 +4062,7 @@
   "carbs_g_per_100g": 3.88,
   "fat_g_per_100g": 0.12,
   "grams_per_cup": 134,
-  "grams_per_piece": null
+  "grams_per_piece": 16
  },
  "white beans": {
   "fdc_id": 175202,
@@ -4085,7 +4121,7 @@
   "protein_g_per_100g": 0.07,
   "carbs_g_per_100g": 2.6,
   "fat_g_per_100g": 0,
-  "grams_per_cup": null,
+  "grams_per_cup": 235.2,
   "grams_per_piece": null
  },
  "white wine vinegar": {
@@ -4158,7 +4194,7 @@
   "carbs_g_per_100g": 23.63,
   "fat_g_per_100g": 0.4,
   "grams_per_cup": 135,
-  "grams_per_piece": null
+  "grams_per_piece": 305
  },
  "yeast": {
   "fdc_id": 175043,
@@ -4168,7 +4204,7 @@
   "carbs_g_per_100g": 41.22,
   "fat_g_per_100g": 7.61,
   "grams_per_cup": 192,
-  "grams_per_piece": null
+  "grams_per_piece": 7.2
  },
  "yellow bell pepper": {
   "fdc_id": 169383,
@@ -4178,7 +4214,7 @@
   "carbs_g_per_100g": 6.32,
   "fat_g_per_100g": 0.21,
   "grams_per_cup": null,
-  "grams_per_piece": null
+  "grams_per_piece": 5.2
  },
  "yuca": {
   "fdc_id": 169985,
@@ -4188,7 +4224,7 @@
   "carbs_g_per_100g": 38.06,
   "fat_g_per_100g": 0.28,
   "grams_per_cup": 206,
-  "grams_per_piece": null
+  "grams_per_piece": 408
  },
  "zucchini": {
   "fdc_id": 168565,

@@ -14,6 +14,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import * as usda from "../../src/lib/usda-core.ts";
+import { GRAMS_PER_PIECE } from "../../src/lib/usda-overrides.ts";
 
 type SeedRecipe = { ingredients: [number | null, string | null, string][] };
 const seed = (file: string): SeedRecipe[] =>
@@ -64,10 +65,33 @@ for (let i = 0; i < todo.length && !stoppedEarly; i += 20) {
   const ids = [...new Set(found.map((f) => f.fdcId))];
   const details = new Map((await usda.getFoods(ids)).map((d) => [d.fdc_id, d]));
   if (ids.length) requests++;
-  for (const { name, fdcId } of found) matches[name] = details.get(fdcId) ?? null;
+  for (const { name, fdcId } of found) matches[name] = withPieceWeight(name, details.get(fdcId) ?? null);
 
   save();
   console.log(`  ${Object.keys(matches).length} of ${names.length} done (${usda.usdaRequestsLeft} requests left this hour)`);
+}
+
+// --refresh: read the nutrients and portion weights again for every food
+// already matched (20 per request), e.g. after improving how portions are
+// read. The matches themselves don't change.
+if (process.argv.includes("--refresh")) {
+  const ids = [...new Set(Object.values(matches).flatMap((m) => (m ? [m.fdc_id] : [])))];
+  const details = new Map<number, usda.UsdaMatch>();
+  for (let i = 0; i < ids.length; i += 20) {
+    for (const d of await usda.getFoods(ids.slice(i, i + 20))) details.set(d.fdc_id, d);
+    requests++;
+  }
+  for (const [name, m] of Object.entries(matches)) {
+    if (m) matches[name] = withPieceWeight(name, details.get(m.fdc_id) ?? m);
+  }
+  save();
+  console.log(`Refreshed ${ids.length} USDA foods.`);
+}
+
+/** Applies a hand-picked piece weight from usda-overrides.ts, if there is one. */
+function withPieceWeight(name: string, match: usda.UsdaMatch | null): usda.UsdaMatch | null {
+  const grams = GRAMS_PER_PIECE[name];
+  return match && grams ? { ...match, grams_per_piece: grams } : match;
 }
 
 const matched = Object.values(matches).filter(Boolean).length;
