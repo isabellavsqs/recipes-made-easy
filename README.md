@@ -9,8 +9,7 @@ Austin Schmid
 
 Karim Osman
 
-[TEAM MEMBER 4]
-
+Bhavya Berlia
 **Live app:** https://recipes-made-easy-vercel.vercel.app/ (sign up with any email; no confirmation email is sent)
 
 ## What it does
