@@ -29,6 +29,16 @@ Issue: #54 · Branch: `Gemini-API` · Agent: Claude Code
 
 **Agent response (summary):** Faking Supabase isn't practical: every page and the photo endpoint check the login with Supabase, so the test would mostly test a copy of Supabase. Instead the agent added `tests/gemini.spec.ts`, which runs the Gemini code with fake Gemini answers and no keys at all (9 cases: foods found, model setting, no key, no food, blocked photo, daily limit, Gemini errors and garbled answers, no connection, list rules). All 9 passed. To make this possible, the Gemini code moved to `src/lib/gemini-core.ts`, and `src/lib/gemini.ts` re-exports it with the `server-only` guard that the app uses.
 
+**Prompt 5 (after PR #55 was merged)**
+> One of my classmates said they found some errors in our code, could you please take a look at the message they sent me and evaluate?
+
+**Agent response (summary):** The agent confirmed both bugs in `tests/fridge-photo.spec.ts`, which hadn't run yet because I didn't have the Supabase values:
+
+1. **The chip text includes the ✕:** each chip reads "onion✕" because of its remove button, so the exact text checks would fail. The test now checks that each chip contains the name and counts the Remove buttons.
+2. **It read the address too early:** the page starts on `/suggest?have=onion`, so "the URL is /suggest?…" was already true before the new search loaded. The test now waits until the address changes after **Find a recipe**.
+
+The fix went on `Gemini-API` in a new PR.
+
 ## Problems and decisions along the way
 
 - **Route handler, not a server action:** Playwright can only intercept requests the browser makes. Calling our own `/api/fridge-photo` from the browser lets the test fix Gemini's answer, as the plan asks.
