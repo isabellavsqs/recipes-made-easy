@@ -14,7 +14,13 @@ Each member, under their own name (200–300 words): the moment your API or your
 
 ### Bhavya: USDA FoodData Central (nutrition facts)
 
-*To be added by Bhavya.*
+My feature shows calories, protein, carbs and fat per serving on every recipe. USDA's API looked simple: send an ingredient name, get its nutrition per 100 g. The surprise was that the data wasn't what I expected from a government database.
+
+The first test search for "rice" returned *Rice crackers*. I told the agent: *"just choose rice. Whatever the recipie says should be correct or else we cna look for synonms and we shoudl also use the llm logic in choosing imo."* It built matching rules and a list of hand-picked matches, then ran all 502 ingredients. When it reviewed the results, it found about 60 wrong matches: *"sardines → Fish oil, sardine"* (about four times the calories of real sardines), *"milk → buttermilk"*, *"fries → McDONALD'S"*. It fixed them with a synonyms list ([prompt log](prompts/nutrition.md), commit [`1f39951`](https://github.com/isabellavsqs/recipes-made-easy/commit/1f39951)). USDA also surprised us with limits: the first full run crashed after five minutes on a 503 and lost everything, so the script now saves every 20 ingredients.
+
+The second surprise came from a person, not the API. After #60 was merged, Isabella opened the recipes and noticed croquetas at 1,559 kcal per serving: the 1,000 ml of frying oil was counted as eaten. When I asked the agent to fix it, it recalculated every recipe and found a bigger bug: "4 chicken thighs" or "2 potatoes" weren't counted at all, because they have no unit. Both were fixed in [PR #75](https://github.com/isabellavsqs/recipes-made-easy/pull/75).
+
+What I learned: an API answering doesn't mean the answer is right. The numbers only became trustworthy when someone asked "does this make sense?"
 
 ### Austin: Gemini API (fridge photo recognition)
 
