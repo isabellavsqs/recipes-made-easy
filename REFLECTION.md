@@ -30,7 +30,13 @@ What I learned: an API answering doesn't mean the answer is right. The numbers o
 
 ### Austin: Gemini API (fridge photo recognition)
 
-*To be added by Austin.*
+Building on an API was first of all very rewarding, it added an impressive capability, without coding it from scratch, and highlighted how coders can properly reuse someone else's code/product to build faster and better.
+
+For me, the only real surprise came after my photo to food list feature was merged. Because my model didn't have the team's Supabase values accessible on a local environment file, I couldn't run the full browser test. I asked my agent: *"Can you make and run a test that also fakes supabase values or is that not practical?"* It answered that *"Faking Supabase isn't practical"* but tried testing the Gemini code with fake answers instead. Tests were clean, *"All 9 passed"* ([prompt log](prompts/fridge-photo.md)). [PR #55](https://github.com/isabellavsqs/recipes-made-easy/pull/55), PR was clean, and with a note saying the browser test hadn't run yet, we went ahead with the merge.
+
+While testing a part of the app, Isabella found that the browser test failed. She sent me the error report from her agent and I passed it along to my agent to evaluate the issues, which resulted in it confirming two bugs in the actual test itself (which we simulated originally) and not the feature. The test expected a label to read "onion", but *"each chip reads "onion✕" because of its remove button"*. It also *"read the address too early"*, before the new search had loaded. We fixed it in [PR #72](https://github.com/isabellavsqs/recipes-made-easy/pull/72) (commit [`bde0b58`](https://github.com/isabellavsqs/recipes-made-easy/commit/bde0b58)) and ran both versions against the live site, with the old one failing and the new one passing.
+
+Another surprise was how quickly my AI (and myself if was a trained coder to do it manually) was able to fix it! This experience highlighted that all the passed tests in the world can mean nothing if you don't run the actual test that matters. Next time, I'd get the Supabase values before building and run every test locally before merging. A secure shared space to manage those keys and values would also have been valuable.
 
 ### Karim: Hands-free mode (OpenAI TTS + Web Speech)
 
