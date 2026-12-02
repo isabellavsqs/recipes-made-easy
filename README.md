@@ -29,7 +29,7 @@ Bhavya Berlia
 
 **Servings adjuster:** every recipe page has − and + buttons next to the servings (from 1 to 100), and each click adjusts the ingredient amounts right away, as decimals with at most 2 digits after the point. The choice is only for that visit: the recipe never changes. Amounts in the steps are not adjusted; instead, each sentence with an ingredient amount says which servings it is for: "Add 2 cups of water (4 servings)." On a meal prep plan, each recipe has the same buttons: the choice is saved with the plan, the shopping list follows it, and opening the recipe from the plan starts at the same servings. If you choose fewer servings than the plan needs, a warning says so. If you change the servings of your own recipe in the Edit form, a warning reminds you to adjust its amounts too.
 
-**Fridge photos:** photos are shrunk in your browser, sent through our server to Google's Gemini API, and never saved by the app. Google may use them to improve its products, so keep people and personal information out of the picture. Check the list before searching: Gemini can miss or misread items. If scanning is unavailable or the daily free limit is reached, you can still type your list.
+**Fridge photos:** photos are shrunk in your browser, sent through our server to Google's Gemini API, and never saved by the app. The list of foods from your last scan is saved (only you can see it), and **Use my last photo scan** adds it back later without another Gemini request. Google may use them to improve its products, so keep people and personal information out of the picture. Check the list before searching: Gemini can miss or misread items. If scanning is unavailable or the daily free limit is reached, you can still type your list.
 
 Spices, oils, butter, salt and a few other staples are assumed to be in every kitchen, so they're never on the "to buy" lists.
 
@@ -88,6 +88,7 @@ Spices, oils, butter, salt and a few other staples are assumed to be in every ki
    ```
    The agent's estimates are in [`scripts/themealdb/estimates/`](scripts/themealdb/estimates/) and Isabella's review decisions in `scripts/themealdb/review.json`.
    `008_plan_servings.sql` adds the servings chosen on a meal plan (one new column); the plan pages need it.
+   `010_fridge_scans.sql` adds the table for the last photo scan's foods. Without it, scanning still works but nothing is saved.
 5. Start the app:
    ```bash
    npm run dev
@@ -103,6 +104,7 @@ The tests in [`tests/`](tests/) (described in [PLAN.md](PLAN.md) §4 and the tea
 - **Test 3, fridge photo** ([`fridge-photo.spec.ts`](tests/fridge-photo.spec.ts)): with "onion" already listed and a photo read as onion, chicken thighs and rice, removing rice and searching uses onion and chicken thighs once each. Gemini's answer is fixed inside the test, so it never calls Google or uses the free limit.
 - **Test 1 (team plan), 300 recipes** ([`themealdb.spec.ts`](tests/themealdb.spec.ts)): TheMealDB's answer for one recipe with parmesan and one with no dairy is fixed inside the test. The import tags only the first with Milk, the seed file matches, and a new user with a Milk allergy sees only the dairy-free one on Browse. It needs migration 006.
 - **Gemini server code** ([`gemini.spec.ts`](tests/gemini.spec.ts)): feeds the Gemini code fake answers (foods found, no food, blocked photo, daily limit, outage, garbled answer, no key) and checks the list or the friendly error it returns. It needs no browser, Supabase or Gemini key.
+- **Saved fridge scan** ([`fridge-scans.spec.ts`](tests/fridge-scans.spec.ts)): a new scan replaces my last one and leaves other users' alone, a failed or empty scan keeps the saved list, and a database problem doesn't break scanning. The database is fake, so it needs no browser, Supabase or Gemini key.
 
 - **Test 4, hands-free mode** ([`hands-free.spec.ts`](tests/hands-free.spec.ts)): on step 1 of a recipe, the browser hears "next", "next" and "back"; step 2 is on the screen and is the last text read aloud. The microphone and OpenAI's audio are faked inside the test, and the fake microphone only hears while the app is listening, so the test also proves the app doesn't listen while it speaks.
 - **Hands-free server code** ([`tts.spec.ts`](tests/tts.spec.ts)): each step's audio is paid for once and then reused, an edited step never plays old audio, OpenAI errors become friendly reasons, and the step splitting and voice commands work. It needs no browser, Supabase or OpenAI key.
@@ -113,6 +115,8 @@ npx playwright install chromium   # first time only
 npm test                          # starts the app if it isn't running
 npx playwright show-report        # optional: open the results in a browser
 ```
+
+**On GitHub (CI), without keys:** [`quick-tests.yml`](.github/workflows/quick-tests.yml) runs lint, the type check and the 24 tests that need no keys on every pull request into `main` and after each merge. The 9 tests that sign up real users are not part of it: run them with `npm test`. Only merge a pull request once its check passes.
 
 The tests use the Supabase project from `.env.local` and create new accounts named `test-…@example.com` on every run.
 

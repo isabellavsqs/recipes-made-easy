@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getMyLastScan } from "@/lib/fridge-scans";
 import { getProfileOptions } from "@/lib/profile";
 import { totalTime } from "@/lib/recipe-search";
 import { getSuggestions, type SuggestCard } from "@/lib/suggest-recipes";
@@ -17,8 +18,9 @@ export default async function SuggestPage(props: PageProps<"/suggest">) {
   const fridge = cleanFridge([...list(params.have), ...list(params.have_text).flatMap((t) => t.split(","))]);
   const canShop = params.shop !== "no";
 
-  const [options, result] = await Promise.all([
+  const [options, lastScan, result] = await Promise.all([
     getProfileOptions(),
+    getMyLastScan(),
     fridge.length ? getSuggestions(fridge, canShop) : null,
   ]);
 
@@ -46,6 +48,7 @@ export default async function SuggestPage(props: PageProps<"/suggest">) {
           initial={fridge}
           canShop={canShop}
           ingredientNames={options.ingredientNames}
+          lastScan={lastScan}
         />
       </section>
 
