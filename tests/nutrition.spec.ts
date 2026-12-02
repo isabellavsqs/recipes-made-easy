@@ -138,8 +138,11 @@ test("Frying oil counts only what is soaked up, and 'nothing counted' is not 0 k
 });
 
 // The same story on the real page, with the real database. It uses the shared
-// "rice", whose USDA answer is already saved (migration 007 and
-// scripts/nutrition/load.mts must have run), so no USDA key is needed.
+// "white rice" from the recipe library, whose USDA answer is already saved
+// (migration 007 and scripts/nutrition/load.mts must have run), so no USDA key
+// is needed. Not plain "rice": the library has no shared "rice", so the app
+// would make a new custom ingredient and ask USDA, which fails without the key
+// (as on GitHub).
 test("On the recipe page, + changes the rice to 250 g and the kcal per serving stays the same", async ({ page }) => {
   const title = `Nutrition test ${Date.now()}`;
   await signUp(page, newEmail("nutrition"));
@@ -149,7 +152,7 @@ test("On the recipe page, + changes the rice to 250 g and the kcal per serving s
   await page.getByLabel("Servings").fill("4");
   await page.getByLabel("Ingredient 1 amount").fill("200");
   await page.getByLabel("Ingredient 1 unit").fill("g");
-  await page.getByLabel("Ingredient 1 name").fill("rice");
+  await page.getByLabel("Ingredient 1 name").fill("white rice");
   await page.getByLabel("Instructions").fill("1. Cook the rice.");
   await page.locator("main").getByRole("button", { name: "Save recipe" }).click();
   await expect(page).toHaveURL(/\/recipes\/\d+$/);
@@ -161,13 +164,13 @@ test("On the recipe page, + changes the rice to 250 g and the kcal per serving s
     await expect(calories).toHaveText(/^\d+ kcal$/);
     const before = await calories.textContent();
     const list = page.getByRole("list", { name: "Ingredients" });
-    await expect(list.getByRole("listitem")).toHaveText(["200 g rice"]);
+    await expect(list.getByRole("listitem")).toHaveText(["200 g white rice"]);
 
     // When I click + to get 5 servings…
     await page.getByRole("button", { name: "More servings" }).click();
 
     // …the rice is adjusted, and the kcal per serving doesn't change.
-    await expect(list.getByRole("listitem")).toHaveText(["250 g rice"]);
+    await expect(list.getByRole("listitem")).toHaveText(["250 g white rice"]);
     await expect(calories).toHaveText(before!);
   } finally {
     // Clean up the test recipe. A failed clean-up is only logged.
