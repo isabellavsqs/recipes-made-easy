@@ -1,9 +1,11 @@
 import { getCurrentUser } from "@/lib/auth";
+import { saveMyScan } from "@/lib/fridge-scans";
 import { identifyFoods, MAX_PHOTO_BYTES, MAX_PHOTOS, PHOTO_TYPES } from "@/lib/gemini";
 
 // POST /api/fridge-photo with up to three "photo" files → { foods: [...] }
 // or { error: "..." }. Single Dish adds the foods to the user's list. The
-// photos are passed straight to Gemini and never saved.
+// photos are passed straight to Gemini and never saved. Only the list of
+// foods is, so the user can use it again (migration 010).
 export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "Please log in to scan photos." }, { status: 401 });
@@ -31,7 +33,10 @@ export async function POST(request: Request) {
     await Promise.all(photos.map(async (p) => ({ type: p.type, bytes: await p.arrayBuffer() }))),
   );
 
-  if (result.ok) return Response.json({ foods: result.foods });
+  if (result.ok) {
+    await saveMyScan(user.id, result);
+    return Response.json({ foods: result.foods });
+  }
 
   const messages = {
     not_configured: "Photo scanning isn't available right now. You can still type your list.",

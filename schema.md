@@ -12,6 +12,7 @@ Every table has **Row Level Security** turned on, so the database itself checks 
 | Lookup lists | `goals`, `allergies`, `appliances` |
 | Recipes | `recipes`, `ingredients`, `ingredient_nutrition`, `recipe_ingredients`, `recipe_allergen_tags`, `recipe_appliances` |
 | Hands-free mode | `step_audio` |
+| Fridge photos | `fridge_scans` |
 | Stars (junction table) | `stars` |
 | Meal plans | `meal_plans`, `meal_plan_items` |
 
@@ -36,6 +37,7 @@ erDiagram
     allergies ||--o{ recipe_allergen_tags : in
     recipes ||--o{ recipe_appliances : requires
     appliances ||--o{ recipe_appliances : in
+    users ||--o| fridge_scans : "last scan"
     users ||--o{ stars : stars
     recipes ||--o{ stars : starred_in
     users ||--o{ meal_plans : creates
@@ -172,6 +174,15 @@ The saved OpenAI audio for each step that has been read aloud, so the same text 
 | bytes | number | Size of the MP3 |
 | created_at | date/time | |
 
+### fridge_scans (one-to-one with users, migration `010`)
+The foods from each user's latest photo scan on Single Dish (TEAM-PLAN.md feature 3), so they can use the list again without another Gemini request. A new scan replaces the old one. The photos are never saved.
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | uuid | PK, FK → users (one row per user) |
+| foods | list of text | 1 to 30 food names |
+| scanned_at | date/time | |
+
 ## Who can see what (Row Level Security)
 
 | Data | Rule |
@@ -179,7 +190,7 @@ The saved OpenAI audio for each step that has been read aloud, so the same text 
 | Seed recipes (shared library) | Every logged-in user can read them. Nobody can edit them from the app |
 | My own recipes | Only I can read, edit or delete them |
 | Ingredient nutrition | Readable for every ingredient I can see. I can only add or change it for my own custom ingredients (shared ones are filled in by `scripts/nutrition/load.mts`) |
-| Profile, goals, allergies, dislikes, appliances, stars, meal plans | Only the user they belong to |
+| Profile, goals, allergies, dislikes, appliances, stars, meal plans, last fridge scan | Only the user they belong to |
 | Lookup lists | Every logged-in user can read them |
 | Step audio (`step_audio` and the `step-audio` bucket) | No user can read or write it directly. Only our server, with the Supabase secret key, saves and loads it. Users hear it through `/api/step-audio`, which first checks they can read the recipe |
 | Logged-out visitors | See nothing |
@@ -198,6 +209,6 @@ Compared with PLAN.md §3, the agent built the tables as designed, with these di
 | Max 3 goals (only in the features) | Enforced by the database | The rule holds even if the app has a bug |
 | `recipe_ingredients`: recipe, ingredient, quantity, unit | Also `position` (migration `004`) | Ingredients show in the order the recipe lists them, not alphabetically |
 | Goals given only as examples | 4 fixed goals in the `goals` table | The questionnaire needs a fixed list ("Eat more protein" removed in `005`) |
-| Fridge contents "not stored" (design note) | Not stored | The list only lives in the page address (`/suggest?have=…`) |
+| Fridge contents "not stored" (design note) | Not stored, except the foods from the last photo scan (`fridge_scans`, migration `010`) | The list being searched only lives in the page address (`/suggest?have=…`). The team brief asks every API feature to save something |
 
 The story behind each change, and who decided, is in [`notes/reality-log.md`](notes/reality-log.md).

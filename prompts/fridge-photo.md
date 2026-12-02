@@ -39,7 +39,20 @@ Issue: #54 · Branch: `Gemini-API` · Agent: Claude Code
 
 The fix went on `Gemini-API` in a new PR.
 
+**Prompt 6 (final check against the brief, Dec 2)**
+> can you please review the assignment guidelines again (pasted below) and review the work in github to see if we've done everything the assignment asks for?
+
+**Agent response (summary):** The agent compared the brief with `main` and the team's PRs. One gap was in this feature: the brief says each API feature must store something in the database, but the team plan's card says "Store: nothing", so the scan saved nothing.
+
+**Prompt 7**
+> Please make this into a PR, with the reason why we're making this on one of our final checks.
+
+**Agent response (summary):** The agent added the `fridge_scans` table (migration `010`, one row per user, only readable by that user). After a successful scan, the server saves the list of foods, never the photos. Single Dish shows **Use my last photo scan** to add those foods back without another Gemini request. The "nothing is saved" texts were corrected. `tests/fridge-scans.spec.ts` checks the saving rules with a fake database.
+
 ## Problems and decisions along the way
+
+- **One row per user, not a history:** it's enough to be useful and keeps less personal data.
+- **Saving can't break scanning:** if the save fails (for example, migration `010` hasn't been run yet), the user still gets their foods.
 
 - **Route handler, not a server action:** Playwright can only intercept requests the browser makes. Calling our own `/api/fridge-photo` from the browser lets the test fix Gemini's answer, as the plan asks.
 - **Shared rules:** the found foods go through the same `cleanFridge()` as typed items, so "tomatoes" and "tomato" aren't both added and the list stays at 30 or fewer.

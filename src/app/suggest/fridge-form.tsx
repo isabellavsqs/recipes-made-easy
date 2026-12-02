@@ -21,15 +21,18 @@ const useEnhanced = () =>
   );
 
 // What's in the fridge, sent in the URL (?have=chicken&have=rice&shop=yes)
-// and never saved. Without JavaScript it's one comma-separated text box.
+// and not saved. The only saved list is the foods from the last photo scan,
+// offered as a button. Without JavaScript it's one comma-separated text box.
 export function FridgeForm({
   initial,
   canShop,
   ingredientNames,
+  lastScan,
 }: {
   initial: string[];
   canShop: boolean;
   ingredientNames: string[];
+  lastScan: string[];
 }) {
   const enhanced = useEnhanced();
   const [items, setItems] = useState(initial);
@@ -93,6 +96,15 @@ export function FridgeForm({
             </div>
 
             <PhotoScan onFoods={addFromPhoto} />
+            {lastScan.some((food) => !has(food)) && (
+              <button
+                type="button"
+                onClick={() => addFromPhoto(lastScan)}
+                className="self-start rounded-full border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-primary"
+              >
+                Use my last photo scan ({lastScan.length} {lastScan.length === 1 ? "food" : "foods"})
+              </button>
+            )}
             {listFull && (
               <p role="status" className="text-sm text-accent">
                 Your list holds up to {MAX_FRIDGE_ITEMS} items, so some foods from the photos weren&apos;t added.
@@ -147,7 +159,8 @@ export function FridgeForm({
           />
         )}
         <p className="text-sm text-muted">
-          Spices, oils, butter and salt don&apos;t count: we assume you have them. Nothing here is saved.
+          Spices, oils, butter and salt don&apos;t count: we assume you have them. Only the foods from
+          your last photo scan are saved, so you can use them again.
         </p>
       </div>
 

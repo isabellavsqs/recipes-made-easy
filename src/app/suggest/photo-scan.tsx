@@ -32,7 +32,8 @@ async function shrink(file: File): Promise<Blob> {
 
 // "Scan a photo" on Single Dish (TEAM-PLAN.md feature 3). Sends up to three
 // photos to our server, which asks Gemini for the food it sees, and passes
-// the names to onFoods. Nothing is saved.
+// the names to onFoods. The photos are never saved; our server saves the
+// list of foods, so the user can use it again.
 export function PhotoScan({ onFoods }: { onFoods: (foods: string[]) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -104,7 +105,7 @@ export function PhotoScan({ onFoods }: { onFoods: (foods: string[]) => void }) {
             aria-label="Upload up to 3 fridge or pantry photos"
           />
         </label>
-        <span className="ml-2 text-xs text-muted">Up to {MAX_PHOTOS} photos. They aren&apos;t saved.</span>
+        <span className="ml-2 text-xs text-muted">Up to {MAX_PHOTOS} photos. We save the list of foods, never the photos.</span>
       </div>
       {message && (
         <p role={message.error ? "alert" : "status"} className={`text-sm ${message.error ? "text-accent" : "text-primary"}`}>
