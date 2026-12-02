@@ -1,0 +1,47 @@
+# CI (Continuous Integration): runs lint, the type check and the tests that
+# need no keys on each pull request into main, and again after each merge.
+#
+# Needs no repository secrets. The tests that sign up real users need the
+# Supabase values, so they are not run here (see playwright.no-keys.config.ts).
+name: Quick tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels its older run.
+concurrency:
+  group: quick-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx next typegen && npx tsc --noEmit
+
+      - name: Run the tests that need no keys
+        run: npx playwright test --config playwright.no-keys.config.ts

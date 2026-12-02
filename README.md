@@ -116,4 +116,6 @@ npm test                          # starts the app if it isn't running
 npx playwright show-report        # optional: open the results in a browser
 ```
 
+**On GitHub (CI), without keys:** [`quick-tests.yml`](.github/workflows/quick-tests.yml) runs lint, the type check and the 24 tests that need no keys on every pull request into `main` and after each merge. The 9 tests that sign up real users are not part of it: run them with `npm test`. Only merge a pull request once its check passes.
+
 The tests use the Supabase project from `.env.local` and create new accounts named `test-…@example.com` on every run.
