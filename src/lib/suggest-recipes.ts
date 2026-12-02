@@ -7,7 +7,8 @@ import { suggestRecipes, type SuggestRecipe } from "@/lib/suggestion";
 
 // Feature 10 on the server: loads the recipes the user may see (the library
 // plus their own, via RLS) with ingredients, and runs the suggestion rules.
-// The fridge list itself is never saved (PLAN.md §3 design note).
+// The fridge list itself isn't saved (PLAN.md §3 design note), except the
+// foods from the user's last photo scan (migration 010).
 
 export type SuggestCard = SuggestRecipe & { image_url: string | null };
 

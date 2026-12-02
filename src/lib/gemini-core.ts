@@ -1,6 +1,6 @@
 // Fridge photo recognition (TEAM-PLAN.md feature 3): sends up to three
-// photos to Google's Gemini API and gets back the food it sees. Nothing is
-// saved.
+// photos to Google's Gemini API and gets back the food it sees. The
+// photos are never saved; fridge-scans-core.ts saves the list of foods.
 //
 // App code imports this through "@/lib/gemini", which is marked server-only
 // so GEMINI_API_KEY never reaches the browser. This file has no such marker
