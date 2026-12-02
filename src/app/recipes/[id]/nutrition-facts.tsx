@@ -18,7 +18,15 @@ export function NutritionFacts(props: Props) {
         <h2 id="nutrition" className="mb-1 font-serif text-lg">
           Nutrition per serving
         </h2>
-        <p className="text-muted">Nutrition is not available yet.</p>
+        {props.nutrition_skipped.length > 0 ? (
+          // Calculated, but none of the foods could be counted.
+          <p className="text-muted">
+            Nutrition is not available. Information not found for: {props.nutrition_skipped.join(", ")}
+          </p>
+        ) : (
+          // Not calculated yet (or USDA couldn't be reached when saving).
+          <p className="text-muted">Nutrition is not available yet.</p>
+        )}
       </section>
     );
   }

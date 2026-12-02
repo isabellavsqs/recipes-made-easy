@@ -10,6 +10,7 @@ import {
   type PlanRequest,
 } from "@/lib/meal-plan-generator";
 import { getProfile, type Profile } from "@/lib/profile";
+import { SERVINGS_LIMITS } from "@/lib/servings";
 import type { Diet } from "@/lib/recipe-search";
 import { createClient } from "@/lib/supabase/server";
 
@@ -138,9 +139,14 @@ export type MealPlanRecipe = {
   base_servings: number;
   cost_bracket: string | null;
   days: number[];
+  // Portions the plan needs (days × servings per meal).
   portions: number;
-  scale: number;
+  // What the plan says to make: the portions rounded up to half a recipe.
   makes: number;
+  // Servings to make: the user's choice (− and +), or `makes` if none.
+  servings: number;
+  // How many times the recipe that is (servings ÷ the recipe's servings).
+  scale: number;
   dislikesFound: string[];
   ingredients: PlanIngredient[];
 };
@@ -166,7 +172,7 @@ export async function getMealPlan(id: number): Promise<MealPlan | null> {
       .from("meal_plans")
       .select(
         `id, days, servings_per_meal, time_available_minutes, budget_bracket, created_at,
-         meal_plan_items (day_number, recipes (id, title, image_url, cuisine, prep_minutes, cook_minutes,
+         meal_plan_items (day_number, servings_to_make, recipes (id, title, image_url, cuisine, prep_minutes, cook_minutes,
            base_servings, cost_bracket, recipe_ingredients (quantity, unit, position, ingredients (name, is_staple))))`,
       )
       .eq("id", id)
@@ -177,7 +183,10 @@ export async function getMealPlan(id: number): Promise<MealPlan | null> {
   if (error) throw error;
   if (!data) return null;
 
-  type RecipeRow = Omit<MealPlanRecipe, "days" | "portions" | "scale" | "makes" | "dislikesFound" | "ingredients"> & {
+  type RecipeRow = Omit<
+    MealPlanRecipe,
+    "days" | "portions" | "makes" | "servings" | "scale" | "dislikesFound" | "ingredients"
+  > & {
     recipe_ingredients: {
       quantity: number | null;
       unit: string | null;
@@ -192,22 +201,25 @@ export async function getMealPlan(id: number): Promise<MealPlan | null> {
     time_available_minutes: number | null;
     budget_bracket: string | null;
     created_at: string;
-    meal_plan_items: { day_number: number; recipes: RecipeRow | null }[];
+    meal_plan_items: { day_number: number; servings_to_make: number | null; recipes: RecipeRow | null }[];
   };
 
   // Group the days by recipe, in day order. (A recipe deleted since then has
   // no row any more and is left out.)
-  const byRecipe = new Map<number, { recipe: RecipeRow; days: number[] }>();
+  const byRecipe = new Map<number, { recipe: RecipeRow; days: number[]; chosen: number | null }>();
   for (const item of [...row.meal_plan_items].sort((a, b) => a.day_number - b.day_number)) {
     if (!item.recipes) continue;
-    const group = byRecipe.get(item.recipes.id) ?? { recipe: item.recipes, days: [] };
+    const group = byRecipe.get(item.recipes.id) ?? { recipe: item.recipes, days: [], chosen: null };
     group.days.push(item.day_number);
+    group.chosen ??= item.servings_to_make === null ? null : Number(item.servings_to_make);
     byRecipe.set(item.recipes.id, group);
   }
 
-  const recipes = [...byRecipe.values()].map(({ recipe, days }) => {
+  const recipes = [...byRecipe.values()].map(({ recipe, days, chosen }) => {
     const { recipe_ingredients, ...rest } = recipe;
     const portions = days.length * row.servings_per_meal;
+    const { makes } = scaleFor(portions, recipe.base_servings);
+    const servings = chosen ?? makes;
     const ingredients = [...recipe_ingredients]
       .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
       .map((ri) => ({
@@ -220,7 +232,9 @@ export async function getMealPlan(id: number): Promise<MealPlan | null> {
       ...rest,
       days,
       portions,
-      ...scaleFor(portions, recipe.base_servings),
+      makes,
+      servings,
+      scale: servings / recipe.base_servings,
       dislikesFound: dislikesIn({ ingredientNames: ingredients.map((i) => i.name) }, profile.dislikes),
       ingredients,
     };
@@ -236,6 +250,31 @@ export async function getMealPlan(id: number): Promise<MealPlan | null> {
     recipes,
     shopping: buildShoppingList(recipes),
   };
+}
+
+// The servings to make for one recipe in a plan (servings adjuster). Saved on
+// every day of that recipe, so the plan page and the recipe page agree.
+// Returns false if the plan isn't this user's or doesn't have that recipe.
+export async function setPlanServings(planId: number, recipeId: number, servings: number): Promise<boolean> {
+  if (!Number.isFinite(servings) || servings < SERVINGS_LIMITS.min || servings > SERVINGS_LIMITS.max) return false;
+  const user = await requireUser();
+  const supabase = await createClient();
+  // RLS only lets users change their own plans; this check makes it explicit.
+  const { data: plan } = await supabase
+    .from("meal_plans")
+    .select("id")
+    .eq("id", planId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!plan) return false;
+  const { data, error } = await supabase
+    .from("meal_plan_items")
+    .update({ servings_to_make: servings })
+    .eq("meal_plan_id", planId)
+    .eq("recipe_id", recipeId)
+    .select("id");
+  if (error) throw error;
+  return data.length > 0;
 }
 
 export async function deleteMealPlan(id: number): Promise<void> {

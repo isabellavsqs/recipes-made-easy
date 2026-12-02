@@ -148,12 +148,17 @@ type UsdaFoodDetails = {
 
 const CUPS_PER_PORTION: [RegExp, number][] = [
   [/^cups?\b/i, 1],
+  [/^fl oz\b/i, 1 / 8], // wine, syrups and other liquids often only have this one
   [/^(tbsp|tablespoons?)\b/i, 1 / 16],
   [/^(tsp|teaspoons?)\b/i, 1 / 48],
 ];
 
 // Portion names that mean "one item", best first.
 const PIECE_PORTIONS = [/^medium\b/i, /^cloves?\b/i, /^(whole|large)\b/i, /^(fillet|piece|item|egg|fruit)\b/i, /^small\b/i];
+// Portions that are a measure or a pack, not one item ("cup", "oz",
+// "package": bacon's first portion is a 442 g package, not a slice).
+const MEASURE =
+  /^(cups?|fl oz|tbsp|tablespoons?|tsp|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|ml|serving|nlea serving|portion|package|pkg|container|can|jar|box|bag|bottle)\b/i;
 
 export function readFoodDetails(food: UsdaFoodDetails): UsdaMatch {
   const amount = (id: number) => food.foodNutrients?.find((n) => n.nutrient?.id === id)?.amount ?? null;
@@ -173,14 +178,16 @@ export function readFoodDetails(food: UsdaFoodDetails): UsdaMatch {
     }
   }
 
-  let gramsPerPiece: number | null = null;
-  for (const pattern of PIECE_PORTIONS) {
-    const p = portions.find((x) => pattern.test(x.modifier!));
-    if (p) {
-      gramsPerPiece = gramsEach(p);
-      break;
-    }
-  }
+  // One item: the portion names above first, then any portion that names an
+  // item, a medium one if there is one. USDA's names vary a lot ("thigh,
+  // bone and skin removed", "slice", "pepper", "1 eggplant, peeled"), and
+  // without this, "4 chicken thighs" or "2 potatoes" couldn't be counted.
+  const items = portions.filter((x) => !MEASURE.test(x.modifier!.trim()));
+  const piece =
+    PIECE_PORTIONS.map((pattern) => portions.find((x) => pattern.test(x.modifier!))).find(Boolean) ??
+    items.find((x) => /\bmedium\b/i.test(x.modifier!)) ??
+    items[0];
+  const gramsPerPiece = piece ? gramsEach(piece) : null;
 
   const round = (x: number | null) => (x == null ? null : Math.round(x * 100) / 100);
   return {
