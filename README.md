@@ -116,8 +116,8 @@ npm test                          # starts the app if it isn't running
 npx playwright show-report        # optional: open the results in a browser
 ```
 
-**On GitHub (CI), without keys:** [`quick-tests.yml`](.github/workflows/quick-tests.yml) runs lint, the type check and the 24 tests that need no keys on every pull request into `main` and after each merge. The 9 tests that sign up real users are not part of it: run them with `npm test`. Only merge a pull request once its check passes.
+**On GitHub (CI), without keys:** [`quick-tests.yml`](.github/workflows/quick-tests.yml) runs lint, the type check and the 24 tests that need no keys on every pull request into `main` and after each merge.
 
 The tests use the Supabase project from `.env.local` and create new accounts named `test-…@example.com` on every run.
 
-**On GitHub (CI):** [`tests.yml`](.github/workflows/tests.yml) runs lint, the type check and all the tests on every pull request into `main` and after each merge. It needs two repository secrets (Settings → Secrets and variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Only merge a pull request once its tests pass.
+**On GitHub (CI), with keys:** [`browser-tests.yml`](.github/workflows/browser-tests.yml) runs the other 9 tests, which sign up real users, at the same times. It needs two repository secrets (Settings → Secrets and variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Only merge a pull request once both checks pass.

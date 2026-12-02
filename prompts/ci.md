@@ -14,6 +14,11 @@ Branch: `ci/run-tests` · Agent: Claude Code · Member: Austin
 
 **Agent response (summary):** The agent checked which environment values the tests use. Gemini, OpenAI and USDA are faked, so only the two public Supabase values are needed, not the secret key. It added `.github/workflows/tests.yml`: lint, type check and all Playwright tests, on every pull request into `main` and after each merge.
 
+**Prompt 3**
+> Please update 82 to only incorporate the keys and the tests that the keys need. It should add to PR #83.
+
+**Agent response (summary):** #83 already runs lint, the type check and the 24 tests that need no keys. The agent changed this branch to build on it: it now runs only the 9 tests that sign up real users, with the two Supabase secrets. Both use one shared list, so every test runs in exactly one of the two checks.
+
 ## Decisions
 
 - **A missing secret fails with a clear message**, so a red X isn't mistaken for a broken feature.
