@@ -115,3 +115,5 @@ npx playwright show-report        # optional: open the results in a browser
 ```
 
 The tests use the Supabase project from `.env.local` and create new accounts named `test-…@example.com` on every run.
+
+**On GitHub (CI):** [`tests.yml`](.github/workflows/tests.yml) runs lint, the type check and all the tests on every pull request into `main` and after each merge. It needs two repository secrets (Settings → Secrets and variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Only merge a pull request once its tests pass.
